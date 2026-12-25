@@ -107,6 +107,7 @@ function search(q) {
   const flat = s => s.replace(/\s/g, ''), raw = q.trim().split(/[\s,.?!]+/).filter(Boolean), words = [...new Set(raw.flatMap(w => [w, strip(w)]))];
   const whole = flat(q), hit = new Map(), add = (p, n, why) => { const h = hit.get(p) || {n: 0, why: new Set()}; h.n += n; if (why) h.why.add(why); hit.set(p, h); };
   const direct = poets.filter(a => words.some(w => w === a.name || a.hanja === w || (w.length > 1 && (a.nick.includes(w) || a.era === w || a.era.startsWith(w) || a.land === w))));
+  const tagged = words.some(w => tagsFor(w).size); // 마음 말로 찾을 때는 해석에 우연히 든 글자보다 꼬리표를 앞세운다
   for (const p of poems) {
     const a = A[p.poet];
     if (direct.includes(a)) add(p, 4, a.name);
@@ -115,7 +116,7 @@ function search(q) {
       if (p.title.includes(w) && w.length > 1 || p.hanja.includes(w)) add(p, 9, '제목');
       if (w.length > 1 && p.form.includes(w)) add(p, 4, p.form);
     }
-    if (whole.length > 1 || /[\u3400-\u9fff]/.test(whole)) p.lines.forEach(l => { if (l[0].includes(whole) || l[1].includes(whole) || flat(l[2]).includes(whole)) add(p, 7, `「${l[2]}」`); });
+    if (whole.length > 1 || /[\u3400-\u9fff]/.test(whole)) p.lines.forEach(l => { if (l[0].includes(whole) || l[1].includes(whole)) add(p, 7, `「${l[2]}」`); else if (flat(l[2]).includes(whole)) add(p, tagged ? 2 : 7, `「${l[2]}」`); });
   }
   const list = [...hit].sort((x, y) => y[1].n - x[1].n);
   const rel = [...new Set([...direct, ...list.map(([p]) => A[p.poet])])];
