@@ -151,6 +151,26 @@ function route() {
   const cur = rest.length ? tab[k] : html ? h : 'home';
   document.querySelectorAll('#nav a').forEach(a => a.hash === '#' + cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (!first) { scrollTo(0, 0); view.focus({preventScroll: true}); } first = false;
+  visit(html ? h : 'home', k, rest.join('-'));
+}
+
+/* ── 방문 수 세기: 공개 주소에서만, 어느 화면이 열렸는지만 센다(쿠키 없음, 찾은 말은 보내지 않음) ── */
+const names = {home: '첫 화면', basics: '첫걸음', poets: '시인 목록', themes: '주제 목록', find: '찾기', mine: '서재'};
+let counter = null, last = '';
+function visit(h, k, id) {
+  if (location.hostname !== 'wanderer3166.github.io' || h === last) return;
+  last = h;
+  const title = names[h] || {poem: () => '시: ' + P[id].title, poet: () => '시인: ' + A[id].name, theme: () => '주제: ' + themes.find(t => t.id === id).name}[k]();
+  const send = () => { try { goatcounter.count({path: '/' + h, title}); } catch { /* 세지 못해도 앱은 그대로 쓴다 */ } };
+  if (!counter) {
+    window.goatcounter = {no_onload: true};
+    counter = new Promise((ok, no) => {
+      const s = document.createElement('script');
+      s.async = true; s.dataset.goatcounter = 'https://hansi-app.goatcounter.com/count'; s.src = 'https://gc.zgo.at/count.js'; s.onload = ok; s.onerror = no;
+      document.head.append(s);
+    });
+  }
+  counter.then(send, () => {});
 }
 view.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
