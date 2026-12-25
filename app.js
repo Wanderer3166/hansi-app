@@ -36,6 +36,7 @@ function home() {
     <div class="row"><a class="btn" href="#poem-${p.id}">시 읽기</a><a class="btn line" href="#basics">한시가 처음이라면</a></div></div>
   <div class="band"><div class="wrap"><h2>지금 어떤 마음이세요?</h2><div class="row">${['외로움', '그리움', '이별', '희망', '행복', '시름', '고요', '자부심'].map(chip).join('')}</div></div></div>
   <div class="wrap"><h2>함께 읽을 시</h2>${cards(more)}</div>
+  <div class="wrap noapp" style="padding-top:0"><h2>휴대폰에 설치해 두세요</h2><p>홈 화면에 두면 주소를 찾지 않고 바로 열 수 있습니다. 아이폰과 갤럭시의 방법을 차례로 알려 드립니다.</p><a class="btn" href="#install">설치 방법 보기</a></div>
   <div class="band"><div class="wrap"><h2>영상으로도 만나 보세요</h2><p>이 앱의 시는 유튜브 채널 「이철성의 한시여행」에서 이야기와 함께 들을 수 있습니다. 구독은 무료입니다.</p><div class="row">${subscribe()}<a class="btn line" href="${CHANNEL}" target="_blank" rel="noopener">채널 둘러보기</a></div></div></div>`;
 }
 
@@ -141,8 +142,38 @@ function mine() {
   ${r.length ? `<section style="margin-top:40px"><h2>최근에 읽은 시</h2><ul class="list">${r.map(p => `<li><a href="#poem-${p.id}"><h3>${name(p)}</h3><p>${A[p.poet].name}</p></a></li>`).join('')}</ul></section>` : ''}<p class="sub small" style="margin-top:28px">서재는 지금 쓰는 기기에만 저장됩니다.</p></div>`;
 }
 
+/* ── 휴대폰에 설치 ── */
+const ico = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="2" fill="currentColor" stroke="none"/>`;
+const ICO = {share: ico('<path d="M12 15V3M8 6.500l4-3.500 4 3.500M8 10H5v11h14V10h-3"/>'), more: ico(dot(5, 12) + dot(12, 12) + dot(19, 12)), dots: ico(dot(12, 5) + dot(12, 12) + dot(12, 19)), menu: ico('<path d="M4 6h16M4 12h16M4 18h16"/>')};
+let ask = null; // 안드로이드 크롬이 바로 설치를 허락할 때만 생긴다
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; if ($('inst')) $('inst').hidden = false; });
+addEventListener('appinstalled', () => { ask = null; if ($('inst')) $('inst').hidden = true; });
+const steps = l => `<ol class="how">${l.map(x => `<li><div>${x}</div></li>`).join('')}</ol>`;
+function install() {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const apple = `<section class="step"><h2>아이폰·아이패드</h2><p>「사파리」에서 설치합니다.</p>${steps([
+    `<b>공유 단추 ${ICO.share} 를 누릅니다.</b>화면 아래쪽에 있습니다. 보이지 않으면 주소 옆의 점 세 개 ${ICO.more} 를 누른 뒤 「공유」를 고릅니다.`,
+    '<b>「홈 화면에 추가」를 누릅니다.</b>목록을 위로 밀어 올리면 아래쪽에 나옵니다.',
+    '<b>오른쪽 위 「추가」를 누릅니다.</b>「웹 앱으로 열기」가 보이면 켜 둔 채로 누릅니다.'])}</section>`;
+  const android = `<section class="step"><h2>갤럭시 등 안드로이드폰</h2><button class="btn" id="inst"${ask ? '' : ' hidden'}>지금 바로 설치하기</button>
+    <h3>「크롬」으로 보고 있다면</h3>${steps([
+    `<b>오른쪽 위 점 세 개 ${ICO.dots} 를 누릅니다.</b>`,
+    '<b>「홈 화면에 추가」를 누릅니다.</b>「앱 설치」라고 나오기도 합니다.',
+    '<b>「설치」를 누릅니다.</b>'])}
+    <h3>「삼성 인터넷」으로 보고 있다면</h3>${steps([
+    `<b>아래쪽 줄 세 개 ${ICO.menu} 를 누릅니다.</b>`,
+    '<b>「현재 페이지 추가」를 누릅니다.</b>',
+    '<b>「홈 화면」을 고르고 「추가」를 누릅니다.</b>'])}
+    <p>홈 화면에 아이콘이 없으면 전체 앱 목록에서 「한시여행」을 찾아보세요. 길게 눌러 홈 화면으로 옮길 수 있습니다.</p></section>`;
+  return `<div class="wrap"><h1>휴대폰에 설치하기</h1><p style="margin-top:10px">한 번만 해 두면 홈 화면의 「한시여행」 그림을 눌러 바로 열 수 있습니다. 무료이고 가입도 필요 없습니다.</p>
+  ${ios ? apple + android : android + apple}
+  <section class="step"><h2>메뉴가 보이지 않는다면</h2><p>카카오톡이나 유튜브 안에서 열린 화면일 수 있습니다. 화면의 메뉴나 공유 단추에서 「다른 브라우저로 열기」 또는 「Safari로 열기」를 고른 뒤 다시 해 보세요.</p><p>그래도 안 되면 앱 주소를 복사해 사파리나 크롬의 주소창에 붙여 넣으세요.</p><button class="btn line" id="copy">앱 주소 복사</button><p class="sub" id="copied" role="status" style="margin-top:10px"></p></section>
+  <section class="step"><h2>알아 두세요</h2><p>시를 읽을 때는 인터넷 연결이 필요합니다. 지금 서재에 담아 둔 시는 설치한 앱으로 옮겨지지 않을 수 있습니다.</p></section></div>`;
+}
+
 /* ── 화면 전환 ── */
-const pages = {home, basics, poets: poetList, themes: themeList, find, mine}, sub = {poem, poet, theme}, tab = {poem: '', poet: 'poets', theme: 'themes'};
+const pages = {home, basics, poets: poetList, themes: themeList, find, mine, install}, sub = {poem, poet, theme}, tab = {poem: '', poet: 'poets', theme: 'themes'};
 let first = true;
 function route() {
   const h = location.hash.slice(1) || 'home', [k, ...rest] = h.split('-');
@@ -155,7 +186,7 @@ function route() {
 }
 
 /* ── 방문 수 세기: 공개 주소에서만, 어느 화면이 열렸는지만 센다(쿠키 없음, 찾은 말은 보내지 않음) ── */
-const names = {home: '첫 화면', basics: '첫걸음', poets: '시인 목록', themes: '주제 목록', find: '찾기', mine: '서재'};
+const names = {home: '첫 화면', basics: '첫걸음', poets: '시인 목록', themes: '주제 목록', find: '찾기', mine: '서재', install: '설치 방법'};
 let counter = null, last = '';
 function visit(h, k, id) {
   if (location.hostname !== 'wanderer3166.github.io' || h === last) return;
@@ -180,6 +211,11 @@ view.addEventListener('click', e => {
     box.classList.toggle(b.dataset.t, b.dataset.t === 'rh' ? on : !on); box.querySelectorAll('.open').forEach(x => x.classList.remove('open'));
   }
   else if (b.classList.contains('ln')) b.classList.toggle('open');
+  else if (b.id === 'inst' && ask) { ask.prompt(); ask = null; b.hidden = true; }
+  else if (b.id === 'copy') {
+    const url = location.origin + location.pathname, say = t => { if ($('copied')) $('copied').textContent = t; };
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => say('앱 주소를 복사했습니다.'), () => say('이 주소를 길게 눌러 복사하세요: ' + url));
+  }
   else if (b.id === 'fav') {
     const id = location.hash.slice(6), f = store.get('fav', []), has = f.includes(id);
     store.set('fav', has ? f.filter(x => x !== id) : [id, ...f]); b.setAttribute('aria-pressed', !has); b.textContent = has ? '서재에 담기' : '담아 둔 시';
