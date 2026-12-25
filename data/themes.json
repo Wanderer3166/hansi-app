@@ -1,0 +1,10 @@
+[
+{"id":"moon","name":"달","img":"jeongyasa","text":"멀리 있는 사람과 함께 볼 수 있는 단 하나. 시인들은 달을 보며 고향과 벗과 이별을 생각했습니다.","poems":["jeongyasa","wolha","gyeongan","bongbyeol"]},
+{"id":"home","name":"고향과 그리움","img":"jungyang","text":"돌아갈 수 없는 곳은 눈을 감으면 더 가까워집니다.","poems":["jeongyasa","jungyang","chunmang"]},
+{"id":"parting","name":"이별","img":"bongbyeol","text":"울부짖지 않아 더 깊은 두 편의 이별입니다.","poems":["bongbyeol","gyeongan"]},
+{"id":"wine","name":"술 한 잔","img":"wolha","text":"이백의 술은 잔치이고, 정약용의 술은 시름입니다. 황진이의 술은 마지막 밤입니다.","poems":["wolha","bongbyeol","gaekjung"]},
+{"id":"exile","name":"유배와 나그네","img":"gaekjung","text":"떠밀려 온 곳에서 하룻밤을 견디는 마음입니다.","poems":["gyeongan","gaekjung","jeongyasa","jungyang"]},
+{"id":"family","name":"가족과 형제","img":"gyeongan","text":"편지 한 통, 비어 있는 한 자리, 나란히 잠든 하룻밤.","poems":["jungyang","chunmang","gyeongan"]},
+{"id":"spring","name":"봄","img":"chunya","text":"같은 봄인데 누구에게는 눈물이고 누구에게는 기쁨입니다.","poems":["chunya","chunmang","wolha"]},
+{"id":"nature","name":"산과 물","img":"bagyeon","text":"고요한 숲에서 천둥 같은 폭포까지, 눈앞에 풍경이 서는 시입니다.","poems":["nokchae","bagyeon","chunya"]}
+]
