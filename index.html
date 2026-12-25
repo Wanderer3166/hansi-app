@@ -10,7 +10,7 @@
 <meta property="og:title" content="한시여행">
 <meta property="og:description" content="원문·독음·해석으로 읽는 옛 시">
 <meta property="og:url" content="https://wanderer3166.github.io/hansi-app/">
-<meta property="og:image" content="https://wanderer3166.github.io/hansi-app/og.jpg">
+<meta property="og:image" content="https://wanderer3166.github.io/hansi-app/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,10 +20,30 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>
+/* 표지: 첫 화면으로 들어올 때 하루에 한 번만 */
+(() => {
+  const day = new Date().toLocaleDateString('sv'), root = document.documentElement;
+  try { if (!['', '#', '#home'].includes(location.hash) || localStorage.getItem('hansi-cover') === day) return; } catch { return; }
+  const c = document.createElement('section');
+  c.id = 'cover'; c.tabIndex = -1; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', '한시여행 표지');
+  c.innerHTML = '<picture><source media="(min-aspect-ratio:1/1)" srcset="cover-wide.svg"><img src="cover-tall.svg" alt=""></picture><div class="ct"><p class="cname">한시여행</p><div><p>옛 시 한 편, 마음 한 걸음</p><span class="cseal" aria-hidden="true">漢詩</span></div></div><button>시 읽으러 가기</button>';
+  document.body.append(c); root.classList.add('covered');
+  const b = c.querySelector('button'), rest = () => ['top', 'nav', 'view'].map(i => document.getElementById(i)).filter(Boolean);
+  const close = () => {
+    try { localStorage.setItem('hansi-cover', day); } catch {}
+    rest().forEach(e => e.inert = false); root.classList.remove('covered'); c.classList.add('off'); removeEventListener('hashchange', close);
+    setTimeout(() => c.remove(), 450); document.getElementById('view').focus({preventScroll: true});
+  };
+  b.onclick = close; addEventListener('hashchange', close); c.focus({preventScroll: true});
+  c.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('DOMContentLoaded', () => { if (!c.classList.contains('off')) rest().forEach(e => e.inert = true); });
+})();
+</script>
 <header id="top">
   <a class="brand" href="#home">한시여행</a>
   <div class="size" role="group" aria-label="글자 크기">

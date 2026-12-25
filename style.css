@@ -64,3 +64,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .pair{display:grid;grid-template-columns:repeat(3,auto);gap:6px clamp(16px,6vw,44px);width:max-content;max-width:100%}.pair span{text-align:center;font-size:.95rem;color:var(--sub);line-height:1.4}.pair .han{display:block;font-size:min(1.9rem,8vw);font-weight:700;color:var(--ink)}
 footer{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:26px max(16px,4vw) 40px;background:var(--indigo);color:#fff}footer p{margin:0;font-size:.92rem}footer .btn.on{background:#fff;color:#1d4468;border-color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* 표지 */
+.covered{overflow:hidden}
+#cover{position:fixed;inset:0;z-index:20;overflow:hidden;background:#e6f6f3;color:#123a4d;transition:opacity .4s}#cover:focus{outline:0}#cover.off{opacity:0;pointer-events:none}
+#cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.ct{position:absolute;left:max(26px,7vw);top:clamp(26px,6.5vh,80px);display:flex;gap:16px;align-items:flex-start}
+.ct p{margin:0;max-width:none;writing-mode:vertical-rl;white-space:nowrap;font:700 clamp(19px,min(5.2vw,2.9vh),32px)/1.5 "Noto Serif KR","Nanum Myeongjo",AppleMyungjo,serif;letter-spacing:.08em}
+.ct .cname{font-weight:900;font-size:clamp(60px,min(19vw,11.4vh),150px);line-height:1;letter-spacing:.03em}
+.ct div{display:grid;gap:14px;justify-items:center;padding-top:9px}
+.cseal{background:#d8432f;color:#fff;border-radius:7px;writing-mode:vertical-rl;font:900 clamp(18px,2.5vh,28px)/1 "Noto Serif KR",serif;padding:8px 7px;letter-spacing:.06em}
+#cover button{position:absolute;left:50%;transform:translateX(-50%);bottom:max(30px,5vh);min-width:min(300px,78vw);padding:17px 30px;border:0;border-radius:40px;background:#123a4d;color:#fff;font-weight:700;font-size:21px;line-height:1.3;box-shadow:0 8px 24px #123a4d40}
+@media(min-aspect-ratio:52/100) and (max-aspect-ratio:1/1){.ct .cname{font-size:clamp(44px,8.4vh,120px)}.ct p{font-size:clamp(15px,2.3vh,28px)}.cseal{font-size:clamp(15px,2.1vh,26px)}}
+@media(min-aspect-ratio:1/1){.ct .cname{font-size:clamp(40px,9.6vh,130px)}.ct p{font-size:clamp(13px,2.6vh,30px)}}
+@media(max-height:480px){.ct{top:14px}.cseal{display:none}#cover button{bottom:14px;padding:11px 26px;min-width:0}}
