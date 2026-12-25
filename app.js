@@ -27,7 +27,8 @@ function todays() {
 function home() {
   const [p, s] = todays(), others = poems.filter(x => x !== p && x.season.includes(s));
   const more = [...others, ...p.related.map(i => P[i])].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
-  return `<div class="hero">${img(p.id, `${p.title}의 정경`)}
+  return `<p class="thanks"><b>조회수 100만 회 기념</b> <span>구독자 여러분께 드리는 선물입니다</span></p>
+  <div class="hero">${img(p.id, `${p.title}의 정경`)}
     <a class="scroll-sheet" href="#poem-${p.id}" aria-label="${p.title} 읽기">${p.lines.slice(0, 4).map(l => `<span class="han">${l[0]}</span>`).join('')}</a></div>
   <div class="wrap today"><div><p class="sub" style="margin-bottom:4px">오늘의 한시, ${s}</p><h1>${name(p)}</h1>
     <p style="margin-top:8px">${A[p.poet].name} · ${p.mean}</p>
