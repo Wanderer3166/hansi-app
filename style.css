@@ -87,4 +87,7 @@ footer{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-cont
 .how b{display:block}.step>h3{margin-top:22px}
 .ico{width:1.7em;height:1.7em;padding:.2em;vertical-align:middle;border:1px solid var(--line);border-radius:6px;background:var(--soft);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
-@media(display-mode:standalone){.noapp{display:none!important}}
+.installed .noapp{display:none!important}
+@media(display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){.noapp{display:none!important}}
+#top{gap:8px}#top .brand{font-size:min(1.25rem,6.4vw);white-space:nowrap}#top .size{margin-left:auto;flex:none}
+.getapp{display:inline-flex;align-items:center;min-height:44px;padding:4px min(12px,2.6vw);border-radius:22px;background:#fff;color:#1d4468;font-weight:700;font-size:min(16px,4.1vw);line-height:1.2;text-decoration:none;white-space:nowrap}

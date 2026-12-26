@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>if (navigator.standalone) document.documentElement.classList.add('installed'); /* 아이폰 홈 화면에서 연 앱 */</script>
 <script>
 /* 표지: 첫 화면으로 들어올 때 하루에 한 번만 */
 (() => {
@@ -46,6 +47,7 @@
 </script>
 <header id="top">
   <a class="brand" href="#home">한시여행</a>
+  <a class="getapp noapp" href="#install">앱 설치 안내</a>
   <div class="size" role="group" aria-label="글자 크기">
     <button id="sizeDown" aria-label="글자 작게">가</button>
     <button id="sizeUp" aria-label="글자 크게">가</button>
