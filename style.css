@@ -101,3 +101,5 @@ footer{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-cont
 .opt b{flex:none;font-size:.92rem}.opt.ok{border-color:var(--link);background:var(--soft);font-weight:700}.opt.no{border-color:var(--seal)}.opt.no b{color:var(--seal)}.opt:disabled{cursor:default}
 .hans{grid-template-columns:repeat(2,minmax(0,1fr))}.hans .opt{justify-content:center;flex-wrap:wrap}.hans .han{font-size:2.3rem;font-weight:700;line-height:1.3}
 .why{border-top:3px solid var(--indigo);padding-top:18px;max-width:760px;scroll-margin-bottom:20px}
+/* 저작권 */
+footer .copy{flex:1 0 100%;max-width:none;padding-top:14px;border-top:1px solid #ffffff40}footer .copy a{display:inline-block;padding:10px 4px;color:#fff;font-weight:700;text-underline-offset:4px}

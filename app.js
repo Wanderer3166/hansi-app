@@ -237,14 +237,21 @@ function install() {
   <section class="step"><h2>알아 두세요</h2><p>시를 읽을 때는 인터넷 연결이 필요합니다. 지금 서재에 담아 둔 시는 설치한 앱으로 옮겨지지 않을 수 있습니다.</p></section></div>`;
 }
 
+/* ── 저작권 안내 ── */
+const rights = () => `<div class="wrap"><h1>저작권 안내</h1>
+  <section class="step"><p><b>© 2026 이철성. All rights reserved.</b></p><p>이 앱의 해석과 해설, 퀴즈, 화면 구성, 프로그램 소스의 저작권은 이철성에게 있습니다. 허락 없이 복제해 배포하거나, 고쳐서 배포하거나, 상업적으로 쓸 수 없습니다. 앱에 실린 그림도 따로 떼어 쓰지 말아 주세요.</p></section>
+  <section class="step"><h2>자유롭게 하셔도 됩니다</h2><p>앱을 쓰고, 앱 주소를 가족과 벗에게 나누는 것은 자유입니다.</p></section>
+  <section class="step"><h2>옛 시와 글꼴</h2><p>한시 원문은 오래전 시인들이 남긴 작품으로, 누구나 읽고 쓸 수 있습니다. 원문을 대조한 책은 시마다 화면 아래에 적어 두었습니다. 글꼴(Noto Sans KR, Noto Serif KR)의 권리는 각 저작자에게 있습니다.</p></section>
+  <section class="step"><h2>글이나 그림을 쓰고 싶으시면</h2><p>유튜브 채널 「이철성의 한시여행」에 댓글로 먼저 물어봐 주세요.</p><a class="btn line" href="${CHANNEL}" target="_blank" rel="noopener">채널로 가기</a></section></div>`;
+
 /* ── 화면 전환 ── */
-const pages = {home, basics, poets: poetList, themes: themeList, find, quiz, mine, install}, sub = {poem, poet, theme}, tab = {poem: '', poet: 'poets', theme: 'themes'};
+const pages = {home, basics, poets: poetList, themes: themeList, find, quiz, mine, install, rights}, sub = {poem, poet, theme}, tab = {poem: '', poet: 'poets', theme: 'themes'};
 let first = true;
 function route() {
   const h = location.hash.slice(1) || 'home'; if (h === 'quiz' && game?.i === 5) game = null;
   const [k, ...rest] = h.split('-');
   const html = rest.length && sub[k] ? sub[k](rest.join('-')) : pages[h]?.();
-  view.innerHTML = tidy(html || home()) + `<footer><p><b>이철성의 한시여행</b><br>시인 ${poets.length}명, 시 ${poems.length}편</p>${h === 'home' ? '' : subscribe('on')}</footer>`;
+  view.innerHTML = tidy(html || home()) + `<footer><p><b>이철성의 한시여행</b><br>시인 ${poets.length}명, 시 ${poems.length}편</p>${h === 'home' ? '' : subscribe('on')}<p class="copy">© 2026 이철성. All rights reserved.<br>허락 없이 복제하거나 고쳐서 배포할 수 없습니다. <a href="#rights">저작권 안내</a></p></footer>`;
   const cur = rest.length ? tab[k] : html ? h : 'home';
   document.querySelectorAll('#nav a').forEach(a => a.hash === '#' + cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (!first) { scrollTo(0, 0); view.focus({preventScroll: true}); } first = false;
@@ -252,7 +259,7 @@ function route() {
 }
 
 /* ── 방문 수 세기: 공개 주소에서만, 어느 화면이 열렸는지만 센다(쿠키 없음, 찾은 말은 보내지 않음) ── */
-const names = {home: '첫 화면', basics: '첫걸음', poets: '시인 목록', themes: '주제 목록', find: '찾기', quiz: '퀴즈', mine: '서재', install: '설치 방법'};
+const names = {home: '첫 화면', basics: '첫걸음', poets: '시인 목록', themes: '주제 목록', find: '찾기', quiz: '퀴즈', mine: '서재', install: '설치 방법', rights: '저작권 안내'};
 let counter = null, last = '';
 function visit(h, k, id) {
   if (location.hostname !== 'wanderer3166.github.io' || h === last) return;
