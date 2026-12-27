@@ -34,6 +34,7 @@ function home() {
     <p style="margin-top:8px">${A[p.poet].name} · ${p.mean}</p>
     <p class="tr">${p.lines[p.lines.length - 2][2]}<br>${p.lines[p.lines.length - 1][2]}</p></div>
     <div class="row"><a class="btn" href="#poem-${p.id}">시 읽기</a><a class="btn line" href="#basics">한시가 처음이라면</a></div></div>
+  <div class="wrap" style="padding-top:0"><h2>이 앱이 처음이세요?</h2><p>한자를 몰라도 읽을 수 있습니다. 메뉴와 단추 쓰는 법을 짧게 알려 드립니다.</p><a class="btn line" href="#about">앱 소개와 사용법</a></div>
   <div class="band"><div class="wrap"><h2>지금 어떤 마음이세요?</h2><div class="row">${['외로움', '그리움', '이별', '희망', '행복', '시름', '고요', '자부심'].map(chip).join('')}</div></div></div>
   <div class="wrap"><h2>한시 퀴즈</h2><p>한 번에 다섯 문제입니다. 틀려도 괜찮습니다. 풀이를 읽다 보면 시가 가까워집니다.</p><a class="btn" href="#quiz">퀴즈 풀기</a></div>
   <div class="wrap" style="padding-top:0"><h2>함께 읽을 시</h2>${cards(more)}</div>
@@ -237,6 +238,23 @@ function install() {
   <section class="step"><h2>알아 두세요</h2><p>시를 읽을 때는 인터넷 연결이 필요합니다. 지금 서재에 담아 둔 시는 설치한 앱으로 옮겨지지 않을 수 있습니다.</p></section></div>`;
 }
 
+/* ── 앱 소개와 사용법 ── */
+const MENU = [['home', '오늘', '계절에 맞는 시를 날마다 한 편씩 골라 보여 줍니다.'], ['basics', '첫걸음', '한시를 읽는 법을 다섯 가지로 쉽게 설명합니다.'], ['poets', '시인', '시인의 생애를 따라가며 그때 지은 시를 읽습니다.'], ['themes', '주제', '달, 고향, 이별, 술처럼 주제별로 모아 읽습니다.'], ['find', '찾기', '시 제목이나 시인은 물론 「외로움」 같은 마음으로도 찾습니다.'], ['quiz', '퀴즈', '한 번에 다섯 문제를 풀며 시와 친해집니다.'], ['mine', '서재', '담아 둔 시와 최근에 읽은 시가 모입니다.']];
+const about = () => `<div class="wrap"><h1>앱 소개와 사용법</h1>
+  <section class="step"><h2>어떤 앱인가요</h2><p>옛 시를 한자 원문, 독음, 우리말 해석과 함께 읽는 앱입니다. 중국과 한국의 시인 ${poets.length}명이 남긴 시 ${poems.length}편을 담았습니다. 한자를 몰라도 읽을 수 있습니다.</p>
+    <p>유튜브 채널 「이철성의 한시여행」의 구독자 여러분께 드리는 선물로 만들었습니다. 무료이고 가입도 필요 없습니다.</p></section>
+  <section class="step"><h2>위쪽 메뉴</h2><p>누르면 그 화면으로 갑니다.</p><ul class="list">${MENU.map(([h, n, t]) => `<li><a href="#${h}"><h3>${n}</h3><p>${t}</p></a></li>`).join('')}</ul></section>
+  <section class="step"><h2>시 읽는 화면</h2>${steps([
+    '<b>「독음」과 「해석」을 켜고 끕니다.</b>끈 뒤에 줄을 누르면 그 줄만 열립니다. 외울 때 좋습니다.',
+    '<b>「운자」를 누르면 소리를 맞춘 글자가 붉게 보입니다.</b>',
+    '<b>「서재에 담기」를 누르면 그 시가 서재에 모입니다.</b>',
+    '<b>「영상으로 보기」를 누르면 유튜브에서 그 시 이야기가 열립니다.</b>',
+    '<b>맨 아래에서 비슷한 시로 이어집니다.</b>키워드를 누르면 같은 마음의 시를 찾아 줍니다.'])}<a class="btn" href="#poem-jeongyasa">「정야사」로 해 보기</a></section>
+  <section class="step"><h2>글자 크기</h2><p>맨 위 오른쪽의 작은 「가」를 누르면 글자가 작아지고, 큰 「가」를 누르면 커집니다. 한 번 정해 두면 다음에도 그대로입니다.</p></section>
+  <section class="step noapp"><h2>휴대폰에 두고 쓰기</h2><p>홈 화면에 설치하면 주소를 찾지 않고 바로 열 수 있습니다.</p><a class="btn" href="#install">설치 방법 보기</a></section>
+  <section class="step"><h2>알아 두세요</h2><p>해석은 채널의 영상을 바탕으로 했습니다. 영상에 없는 구절은 새로 해석하고 「새로 보충한 해석」이라고 표시했습니다.</p><p>담아 둔 시와 퀴즈 기록은 지금 쓰는 기기에만 남습니다. 시를 읽을 때는 인터넷 연결이 필요합니다.</p>
+    <p style="margin:0"><a href="#rights">저작권 안내</a></p></section></div>`;
+
 /* ── 저작권 안내 ── */
 const rights = () => `<div class="wrap"><h1>저작권 안내</h1>
   <section class="step"><p><b>© 2026 이철성. All rights reserved.</b></p><p>이 앱의 해석과 해설, 퀴즈, 화면 구성, 프로그램 소스의 저작권은 이철성에게 있습니다. 허락 없이 복제해 배포하거나, 고쳐서 배포하거나, 상업적으로 쓸 수 없습니다. 앱에 실린 그림도 따로 떼어 쓰지 말아 주세요.</p></section>
@@ -245,13 +263,13 @@ const rights = () => `<div class="wrap"><h1>저작권 안내</h1>
   <section class="step"><h2>글이나 그림을 쓰고 싶으시면</h2><p>유튜브 채널 「이철성의 한시여행」에 댓글로 먼저 물어봐 주세요.</p><a class="btn line" href="${CHANNEL}" target="_blank" rel="noopener">채널로 가기</a></section></div>`;
 
 /* ── 화면 전환 ── */
-const pages = {home, basics, poets: poetList, themes: themeList, find, quiz, mine, install, rights}, sub = {poem, poet, theme}, tab = {poem: '', poet: 'poets', theme: 'themes'};
+const pages = {home, basics, poets: poetList, themes: themeList, find, quiz, mine, install, about, rights}, sub = {poem, poet, theme}, tab = {poem: '', poet: 'poets', theme: 'themes'};
 let first = true;
 function route() {
   const h = location.hash.slice(1) || 'home'; if (h === 'quiz' && game?.i === 5) game = null;
   const [k, ...rest] = h.split('-');
   const html = rest.length && sub[k] ? sub[k](rest.join('-')) : pages[h]?.();
-  view.innerHTML = tidy(html || home()) + `<footer><p><b>이철성의 한시여행</b><br>시인 ${poets.length}명, 시 ${poems.length}편</p>${h === 'home' ? '' : subscribe('on')}<p class="copy">© 2026 이철성. All rights reserved.<br>허락 없이 복제하거나 고쳐서 배포할 수 없습니다. <a href="#rights">저작권 안내</a></p></footer>`;
+  view.innerHTML = tidy(html || home()) + `<footer><p><b>이철성의 한시여행</b><br>시인 ${poets.length}명, 시 ${poems.length}편</p>${h === 'home' ? '' : subscribe('on')}<p class="copy">© 2026 이철성. All rights reserved.<br>허락 없이 복제하거나 고쳐서 배포할 수 없습니다. <br><a href="#about">앱 소개와 사용법</a> <a href="#rights">저작권 안내</a></p></footer>`;
   const cur = rest.length ? tab[k] : html ? h : 'home';
   document.querySelectorAll('#nav a').forEach(a => a.hash === '#' + cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (!first) { scrollTo(0, 0); view.focus({preventScroll: true}); } first = false;
@@ -259,7 +277,7 @@ function route() {
 }
 
 /* ── 방문 수 세기: 공개 주소에서만, 어느 화면이 열렸는지만 센다(쿠키 없음, 찾은 말은 보내지 않음) ── */
-const names = {home: '첫 화면', basics: '첫걸음', poets: '시인 목록', themes: '주제 목록', find: '찾기', quiz: '퀴즈', mine: '서재', install: '설치 방법', rights: '저작권 안내'};
+const names = {home: '첫 화면', basics: '첫걸음', poets: '시인 목록', themes: '주제 목록', find: '찾기', quiz: '퀴즈', mine: '서재', install: '설치 방법', about: '앱 소개', rights: '저작권 안내'};
 let counter = null, last = '';
 function visit(h, k, id) {
   if (location.hostname !== 'wanderer3166.github.io' || h === last) return;
