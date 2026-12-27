@@ -5,7 +5,7 @@ const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('hansi.' + k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('hansi.' + k, JSON.stringify(v)); } catch {} }
 };
-let poems, poets, themes, syn, P, A;
+let poems, poets, themes, syn, trivia, P, A;
 let query = store.get('q', '');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const img = (id, alt = '') => `<img src="img/${id}.jpg" alt="${alt}">`;
@@ -35,7 +35,8 @@ function home() {
     <p class="tr">${p.lines[p.lines.length - 2][2]}<br>${p.lines[p.lines.length - 1][2]}</p></div>
     <div class="row"><a class="btn" href="#poem-${p.id}">시 읽기</a><a class="btn line" href="#basics">한시가 처음이라면</a></div></div>
   <div class="band"><div class="wrap"><h2>지금 어떤 마음이세요?</h2><div class="row">${['외로움', '그리움', '이별', '희망', '행복', '시름', '고요', '자부심'].map(chip).join('')}</div></div></div>
-  <div class="wrap"><h2>함께 읽을 시</h2>${cards(more)}</div>
+  <div class="wrap"><h2>한시 퀴즈</h2><p>한 번에 다섯 문제입니다. 틀려도 괜찮습니다. 풀이를 읽다 보면 시가 가까워집니다.</p><a class="btn" href="#quiz">퀴즈 풀기</a></div>
+  <div class="wrap" style="padding-top:0"><h2>함께 읽을 시</h2>${cards(more)}</div>
   <div class="wrap noapp" style="padding-top:0"><h2>휴대폰에 설치해 두세요</h2><p>홈 화면에 두면 주소를 찾지 않고 바로 열 수 있습니다. 아이폰과 갤럭시의 방법을 차례로 알려 드립니다.</p><a class="btn" href="#install">설치 방법 보기</a></div>
   <div class="band"><div class="wrap"><h2>영상으로도 만나 보세요</h2><p>이 앱의 시는 유튜브 채널 「이철성의 한시여행」에서 이야기와 함께 들을 수 있습니다. 구독은 무료입니다.</p><div class="row">${subscribe()}<a class="btn line" href="${CHANNEL}" target="_blank" rel="noopener">채널 둘러보기</a></div></div></div>`;
 }
@@ -72,7 +73,7 @@ function poet(id) {
 }
 
 /* ── 주제 ── */
-const themeList = () => `<div class="wrap"><h1>주제로 읽기</h1><div class="grid" style="margin-top:24px">${themes.map(t => `<a class="item" href="#theme-${t.id}">${img(t.img)}<h3>${t.name}</h3><p>${t.poems.map(i => P[i].title).join(', ')}</p></a>`).join('')}</div></div>`;
+const themeList = () => `<div class="wrap"><h1>주제로 읽기</h1><div class="grid" style="margin-top:24px">${themes.map(t => `<a class="item" href="#theme-${t.id}">${img(t.img)}<h3>${t.name}</h3><p>${t.poems.slice(0, 5).map(i => P[i].title).join(', ')}${t.poems.length > 5 ? ` 외 ${t.poems.length - 5}편` : ''}</p></a>`).join('')}</div></div>`;
 function theme(id) {
   const t = themes.find(x => x.id === id); if (!t) return;
   return `<div class="wrap"><h1>${t.name}</h1><p style="margin:10px 0 26px">${t.text}</p>${cards(t.poems.map(i => P[i]))}</div>
@@ -89,7 +90,7 @@ function poem(id) {
     <p class="sub" style="margin:0"><a href="#poet-${a.id}">${a.name}</a> · ${a.era} · ${p.form}<br>${p.when}</p>
     <div class="row tools" role="group" aria-label="보기 설정"><button class="chip" data-t="norr" aria-pressed="true">독음</button><button class="chip" data-t="nott" aria-pressed="true">해석</button><button class="chip" data-t="rh" aria-pressed="false">운자</button><button class="chip" id="fav" aria-pressed="${fav}">${fav ? '담아 둔 시' : '서재에 담기'}</button></div>
     <p class="sub small" id="hint">독음이나 해석을 끄고 줄을 누르면 그 줄만 열립니다. 외울 때 써 보세요.</p>
-    <div class="poem" id="poem">${p.lines.map(([h, r, m], i) => `<button class="ln"><span class="cs">${[...h].map((c, k) => `<span class="c${k === h.length - 1 && p.rhyme.includes(c) ? ' r' : ''}"><span class="han">${c}</span><small>${r[k]}</small></span>`).join('')}</span><span class="tr">${m}</span>${p.draft?.includes(i) ? '<span class="draft">새로 붙인 해석, 확인 전</span>' : ''}</button>`).join('')}</div></div>
+    <div class="poem" id="poem">${p.lines.map(([h, r, m], i) => `<button class="ln"><span class="cs">${[...h].map((c, k) => `<span class="c${k === h.length - 1 && p.rhyme.includes(c) ? ' r' : ''}"><span class="han">${c}</span><small>${r[k]}</small></span>`).join('')}</span><span class="tr">${m}</span>${p.draft?.includes(i) ? '<span class="draft">새로 보충한 해석</span>' : ''}</button>`).join('')}</div></div>
   <div><h2>읽기</h2>${p.note.map(x => `<p>${x}</p>`).join('')}<h2 style="margin-top:26px">배경</h2><p>${p.back}</p>
     <a class="btn" href="https://www.youtube.com/watch?v=${v}${t ? `&t=${t}s` : ''}" target="_blank" rel="noopener">영상으로 보기</a><p class="sub small" style="margin-top:8px">${vt}</p>
     <h2 style="margin-top:26px">한자 풀이</h2><dl class="ch">${p.chars.map(([c, n, d]) => `<dt class="han">${c}</dt><dd><b>${n}</b>${d}</dd>`).join('')}</dl></div></div>
@@ -142,6 +143,70 @@ function mine() {
   ${r.length ? `<section style="margin-top:40px"><h2>최근에 읽은 시</h2><ul class="list">${r.map(p => `<li><a href="#poem-${p.id}"><h3>${name(p)}</h3><p>${A[p.poet].name}</p></a></li>`).join('')}</ul></section>` : ''}<p class="sub small" style="margin-top:28px">서재는 지금 쓰는 기기에만 저장됩니다.</p></div>`;
 }
 
+/* ── 퀴즈: 이야기 문제는 data/quiz.json, 나머지는 시 자료에서 그때그때 낸다. 푼 기록은 이 기기에만 남는다 ── */
+let game = null;
+const shuffle = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.floor(Math.random() * i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rime = s => (s.charCodeAt(0) - 0xac00) % 588; // 첫소리를 뺀 나머지. 래/내처럼 두음만 다른 소리도 같은 소리로 본다
+const onceChars = p => p.chars.filter(([c]) => p.lines.reduce((n, l) => n + l[0].split(c).length - 1, 0) === 1); // 본문에 한 번만 나오는 글자라야 빈칸 문제가 된다
+const make = {
+  story(t) { return {kind: '이야기', key: 's' + trivia.indexOf(t), p: P[t.poem], ask: t.q, right: t.a[0], opts: shuffle(t.a), why: t.why}; },
+  poet(p) {
+    const n = p.lines.length, i = n > 4 ? n - 2 : 0, a = A[p.poet];
+    return {kind: '시인 맞히기', key: 'p' + p.id, p, ask: '누가 지은 시일까요?', show: `<p class="tr">${p.lines[i][2]}<br>${p.lines[i + 1][2]}</p>`, right: a.name,
+      opts: shuffle([a.name, ...shuffle(poets.filter(x => x !== a && x.land === a.land && x.id !== 'hanakbu')).slice(0, 3).map(x => x.name)]), why: `${a.name}의 「${p.title}」입니다. ${a.one}.`};
+  },
+  next(p) {
+    const can = p.lines.slice(1).map((l, i) => i).filter(i => p.lines[i][0].length > 3 && p.lines[i + 1][0].length > 3), i = shuffle(can)[0], l = p.lines[i], ans = p.lines[i + 1];
+    const others = shuffle(poems.filter(x => x !== p && x.poet !== p.poet)).slice(0, 2).map(x => shuffle(x.lines.filter(y => y[0].length > 3))[0][2]);
+    return {kind: '다음 구 잇기', key: 'n' + p.id, p, ask: '바로 다음에 이어지는 구는 무엇일까요?', show: `<p class="han qh">${l[0]}</p><p class="sub">${l[1]}</p><p class="tr">${l[2]}</p>`, right: ans[2], opts: shuffle([ans[2], ...others]),
+      why: `${A[p.poet].name}의 「${p.title}」입니다. 이어지는 원문은 ${ans[0]}(${ans[1]})입니다.`};
+  },
+  blank(p) {
+    const [c, hun] = shuffle(onceChars(p))[0], l = p.lines.find(x => x[0].includes(c)), k = l[0].indexOf(c), eum = l[1][k];
+    const used = new Set([rime(eum), rime(hun.slice(-1))]), wrong = [];
+    for (const [d, h] of shuffle(poems.flatMap(x => x.chars))) { if (wrong.length === 3) break; const s = rime(h.slice(-1)); if (!used.has(s) && !l[0].includes(d)) { used.add(s); wrong.push(d); } }
+    const cells = [...l[0]].map((x, i) => `<span class="c${i === k ? ' hole' : ''}"><span class="han">${i === k ? '?' : x}</span><small>${l[1][i]}</small></span>`).join('');
+    return {kind: '빈칸 채우기', key: 'b' + p.id, p, ask: '빈칸에 들어갈 한자는 무엇일까요?', show: `<div class="cs">${cells}</div><p class="tr">${l[2]}</p>`, right: c, opts: shuffle([c, ...wrong]), han: true, why: `${c}는 「${hun}」입니다. ${A[p.poet].name}의 「${p.title}」에 나옵니다.`};
+  }
+};
+function newGame() {
+  const seen = store.get('quizSeen', []), taken = new Set(), fresh = (list, key) => { const free = list.filter(x => !seen.includes(key(x)) && !taken.has(x.poem || x.id)); const x = shuffle(free.length ? free : list.filter(y => !taken.has(y.poem || y.id)))[0]; taken.add(x.poem || x.id); return x; };
+  const whole = poems.filter(p => !p.sub && p.poet !== 'hanakbu');
+  const qs = [make.story(fresh(trivia, t => 's' + trivia.indexOf(t))), make.next(fresh(poems.filter(p => p.id !== 'jukjuk' && p.id !== 'garyeon'), p => 'n' + p.id)), make.blank(fresh(poems.filter(p => onceChars(p).length), p => 'b' + p.id)), make.poet(fresh(whole, p => 'p' + p.id)), make.story(fresh(trivia, t => 's' + trivia.indexOf(t)))];
+  store.set('quizSeen', [...qs.map(q => q.key), ...seen].slice(0, 60));
+  game = {qs, i: 0, got: []};
+}
+const tidy = h => h.replace(/」(?=[가-힣])/g, '」\u2060');
+function quizBody() {
+  const rec = store.get('quizRec', {n: 0, ok: 0});
+  if (!game) return `<h1>한시 퀴즈</h1><p style="margin-top:10px">이야기, 다음 구 잇기, 빈칸 채우기, 시인 맞히기가 섞여 다섯 문제가 나옵니다. 시간제한은 없습니다.</p>
+    <button class="btn big" data-z="new">퀴즈 시작</button>${rec.n ? `<p class="sub" style="margin-top:22px">지금까지 ${rec.n}문제 가운데 ${rec.ok}문제를 맞혔습니다. 이 기록은 지금 쓰는 기기에만 남습니다.</p>` : ''}`;
+  const {qs, i, got} = game;
+  if (i === qs.length) {
+    const ok = qs.filter((q, k) => got[k] === q.right).length;
+    return `<h1 id="qt" tabindex="-1">다섯 문제 가운데 ${ok}문제를 맞혔습니다</h1><p style="margin-top:10px">${ok === 5 ? '모두 맞혔습니다. 시와 이미 친한 분이시군요.' : ok > 2 ? '잘하셨습니다. 아래 시들을 다시 읽어 보세요.' : '이제 다섯 편을 새로 만나셨습니다. 천천히 읽어 보세요.'}</p>
+      <div class="row" style="margin:20px 0 30px"><button class="btn big" data-z="new">다섯 문제 더 풀기</button></div>
+      <h2>이번에 만난 시</h2><ul class="list">${qs.map((q, k) => `<li><a href="#poem-${q.p.id}"><h3>${name(q.p)}</h3><p>${A[q.p.poet].name} · ${got[k] === q.right ? '맞힘' : '다시 보기'}</p></a></li>`).join('')}</ul>`;
+  }
+  const q = qs[i], my = got[i];
+  return `<p class="sub" style="margin:0 0 6px">${i + 1} / ${qs.length} · ${q.kind}</p><h1 class="qq" id="qt" tabindex="-1">${q.ask}</h1>${q.show ? `<div class="qshow">${q.show}</div>` : ''}
+    <div class="opts${q.han ? ' hans' : ''}">${q.opts.map((o, k) => `<button class="opt${my == null ? '' : o === q.right ? ' ok' : o === my ? ' no' : ''}" data-z="${k}"${my == null ? '' : ' disabled'}><span${q.han ? ' class="han"' : ''}>${o}</span>${my == null ? '' : o === q.right ? '<b>정답</b>' : o === my ? '<b>고른 답</b>' : ''}</button>`).join('')}</div>
+    ${my == null ? '' : `<div class="why" id="why" tabindex="-1"><h2>${my === q.right ? '맞았습니다' : '아쉽습니다'}</h2><p>${q.why}</p><div class="row"><button class="btn" data-z="go">${i + 1 < qs.length ? '다음 문제' : '결과 보기'}</button><a class="btn line" href="#poem-${q.p.id}">「${q.p.title}」 읽기</a></div></div>`}`;
+}
+const quiz = () => `<div class="wrap" id="qz">${quizBody()}</div>`;
+function play(z) {
+  if (z === 'new') newGame();
+  else if (z === 'go') game.i++;
+  else {
+    const q = game.qs[game.i], rec = store.get('quizRec', {n: 0, ok: 0}); if (game.got[game.i] != null) return;
+    game.got[game.i] = q.opts[z]; store.set('quizRec', {n: rec.n + 1, ok: rec.ok + (q.opts[z] === q.right)});
+  }
+  $('qz').innerHTML = tidy(quizBody());
+  const w = $('why');
+  if (w) { w.focus({preventScroll: true}); w.scrollIntoView({block: 'nearest'}); }
+  else { scrollTo(0, 0); $('qt')?.focus({preventScroll: true}); }
+}
+
 /* ── 휴대폰에 설치 ── */
 const ico = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const dot = (x, y) => `<circle cx="${x}" cy="${y}" r="2" fill="currentColor" stroke="none"/>`;
@@ -173,12 +238,13 @@ function install() {
 }
 
 /* ── 화면 전환 ── */
-const pages = {home, basics, poets: poetList, themes: themeList, find, mine, install}, sub = {poem, poet, theme}, tab = {poem: '', poet: 'poets', theme: 'themes'};
+const pages = {home, basics, poets: poetList, themes: themeList, find, quiz, mine, install}, sub = {poem, poet, theme}, tab = {poem: '', poet: 'poets', theme: 'themes'};
 let first = true;
 function route() {
-  const h = location.hash.slice(1) || 'home', [k, ...rest] = h.split('-');
+  const h = location.hash.slice(1) || 'home'; if (h === 'quiz' && game?.i === 5) game = null;
+  const [k, ...rest] = h.split('-');
   const html = rest.length && sub[k] ? sub[k](rest.join('-')) : pages[h]?.();
-  view.innerHTML = (html || home()).replace(/」(?=[가-힣])/g, '」\u2060') + `<footer><p><b>이철성의 한시여행</b><br>시인 ${poets.length}명, 시 ${poems.length}편</p>${h === 'home' ? '' : subscribe('on')}</footer>`;
+  view.innerHTML = tidy(html || home()) + `<footer><p><b>이철성의 한시여행</b><br>시인 ${poets.length}명, 시 ${poems.length}편</p>${h === 'home' ? '' : subscribe('on')}</footer>`;
   const cur = rest.length ? tab[k] : html ? h : 'home';
   document.querySelectorAll('#nav a').forEach(a => a.hash === '#' + cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (!first) { scrollTo(0, 0); view.focus({preventScroll: true}); } first = false;
@@ -186,7 +252,7 @@ function route() {
 }
 
 /* ── 방문 수 세기: 공개 주소에서만, 어느 화면이 열렸는지만 센다(쿠키 없음, 찾은 말은 보내지 않음) ── */
-const names = {home: '첫 화면', basics: '첫걸음', poets: '시인 목록', themes: '주제 목록', find: '찾기', mine: '서재', install: '설치 방법'};
+const names = {home: '첫 화면', basics: '첫걸음', poets: '시인 목록', themes: '주제 목록', find: '찾기', quiz: '퀴즈', mine: '서재', install: '설치 방법'};
 let counter = null, last = '';
 function visit(h, k, id) {
   if (location.hostname !== 'wanderer3166.github.io' || h === last) return;
@@ -205,7 +271,8 @@ function visit(h, k, id) {
 }
 view.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.q) { setQuery(b.dataset.q); if ($('q')) $('q').value = query; else location.hash = 'find'; }
+  if (b.dataset.z) play(b.dataset.z);
+  else if (b.dataset.q) { setQuery(b.dataset.q); if ($('q')) $('q').value = query; else location.hash = 'find'; }
   else if (b.dataset.t) {
     const on = b.getAttribute('aria-pressed') !== 'true', box = $('poem'); b.setAttribute('aria-pressed', on);
     box.classList.toggle(b.dataset.t, b.dataset.t === 'rh' ? on : !on); box.querySelectorAll('.open').forEach(x => x.classList.remove('open'));
@@ -227,7 +294,7 @@ let size = store.get('size', 1);
 const setSize = n => { size = Math.max(0, Math.min(3, n)); document.documentElement.dataset.size = size; store.set('size', size); $('sizeDown').disabled = size === 0; $('sizeUp').disabled = size === 3; };
 $('sizeDown').onclick = () => setSize(size - 1); $('sizeUp').onclick = () => setSize(size + 1); setSize(size);
 
-Promise.all(['poems', 'poets', 'themes', 'synonyms'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw Error(n); return r.json(); })))
-  .then(d => { [poems, poets, themes, syn] = d; P = Object.fromEntries(poems.map(p => [p.id, p])); A = Object.fromEntries(poets.map(a => [a.id, a])); addEventListener('hashchange', route); route(); })
+Promise.all(['poems', 'poets', 'themes', 'synonyms', 'quiz'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw Error(n); return r.json(); })))
+  .then(d => { [poems, poets, themes, syn, trivia] = d; P = Object.fromEntries(poems.map(p => [p.id, p])); A = Object.fromEntries(poets.map(a => [a.id, a])); addEventListener('hashchange', route); route(); })
   .catch(() => { view.innerHTML = '<p class="pad">시 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.</p>'; });
 }
