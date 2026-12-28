@@ -1,6 +1,6 @@
 'use strict';
 /* 외국어판 화면. 원문·그림·영상은 한국어판 자료(data/)를 함께 쓰고, 옮긴 글과 화면 문구만 data/{언어}/에서 읽는다.
-   언어를 더할 때: data/{언어}/ 네 파일(poems, poets, themes, ui)과 {언어}.html을 만든다. */
+   언어를 더할 때: data/{언어}/ 다섯 파일(poems, poets, themes, ui, quiz)과 {언어}.html을 만든다. */
 {
 const LANG = document.documentElement.lang, $ = id => document.getElementById(id), view = $('view');
 const store = { // 담아 둔 시와 글자 크기는 한국어판과 함께 쓴다
@@ -8,8 +8,8 @@ const store = { // 담아 둔 시와 글자 크기는 한국어판과 함께 쓴
   set(k, v) { try { localStorage.setItem('hansi.' + k, JSON.stringify(v)); } catch {} }
 };
 const CHANNEL = 'https://www.youtube.com/@ClassicPoetryTravel';
-const NOSUBS = ['JPTwatKg3no', 'QuRhmVIn8C4']; // 사람이 만든 외국어 자막이 아직 없는 영상
-let T, poems, poets, themes, P, A, query = '';
+const NOSUBS = ['79FV8BYXvcg', 'A_uvGOPUFmY', '08f-v4wvAPM', 'JPTwatKg3no', 'JRwUyDbbeTs', 'Pmf-IaRb4RU', 'QuRhmVIn8C4', 'TtgASmCMoQE', 'WJnbWEn2854', 'lQ8O_Fb-pso', 'uDl8HgZ08e0']; // 사람이 만든 외국어 자막이 아직 없는 영상
+let T, poems, poets, themes, trivia, P, A, query = '';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const fill = (s, ...v) => s.replace(/\{(\d)\}/g, (_, i) => v[i]);
 const img = (id, alt = '') => `<img src="img/${id}.jpg" alt="${esc(alt)}">`;
@@ -35,7 +35,9 @@ function home() {
     <p class="tr">${p.lines.slice(-2).map(l => l.tr).join('<br>')}</p></div><div class="row"><a class="btn" href="#poem-${p.id}">${T.read}</a><a class="btn line" href="#basics">${T.newHere}</a></div></div>
   <div class="band"><div class="wrap"><h2>${T.what}</h2><p>${T.whatText}</p><a class="btn line" href="#about">${T.aboutBtn}</a></div></div>
   <div class="wrap"><h2>${T.moodQ}</h2><div class="row">${T.moods.map(chip).join('')}</div></div>
+  <div class="wrap" style="padding-top:0"><h2>${T.quizH}</h2><p>${T.quizHome}</p><a class="btn" href="#quiz">${T.quizGo}</a></div>
   <div class="wrap" style="padding-top:0"><h2>${T.more}</h2>${cards(more)}</div>
+  <div class="wrap noapp" style="padding-top:0"><h2>${T.instH}</h2><p>${T.instHome}</p><a class="btn" href="#install">${T.instGo}</a></div>
   <div class="band"><div class="wrap"><h2>${T.videoH}</h2><p>${T.videoText}</p><div class="row">${out(CHANNEL, T.channel)}</div></div></div>`;
 }
 
@@ -99,7 +101,7 @@ function search(q) {
       if (within(p.title + ' ' + p.sound, w)) add(T.whyTitle, 9);
       if (within(a.name + ' ' + a.alt + ' ' + a.nick, w)) add(a.name, 8);
       if (within(a.era, w) || within(a.land === '한국' ? 'korea korean' : 'china chinese', w)) add(a.era, 4);
-      p.tags.forEach(t => { if (t === w || tags.has(t) || (w.length > 2 && t.startsWith(w))) add(t, 7); });
+      p.tags.forEach(t => { if (plain(t) === w || tags.has(t) || (w.length > 2 && within(t, w))) add(t, 7); });
       if (w.length > 2) p.lines.forEach(l => { if (within(l.tr, w) || within(l.py.join(' '), w) || (p.korean && within(l.ko.join(' '), w))) add(`“${l.tr}”`, 3); });
     }
     if (why.size) hits.push([p, [...why.keys()], [...why.values()].reduce((x, y) => x + y)]);
@@ -118,12 +120,91 @@ function mine() {
   const pick = k => store.get(k, []).map(i => P[i]).filter(Boolean), f = pick('fav'), r = pick('recent');
   return `<div class="wrap"><h1>${T.mineH}</h1><section style="margin-top:26px">${f.length ? cards(f) : `<p>${T.mineNone}</p><a class="btn" href="#themes">${T.mineGo}</a>`}</section>${r.length ? `<section style="margin-top:40px"><h2>${T.recent}</h2><ul class="list">${r.map(p => `<li><a href="#poem-${p.id}"><h3>${name(p)}</h3><p>${A[p.poet].name}</p></a></li>`).join('')}</ul></section>` : ''}<p class="sub small" style="margin-top:28px">${T.mineNote}</p></div>`;
 }
-const about = () => `<div class="wrap"><h1>${T.aboutH}</h1>${T.aboutS.map(([h, t]) => `<section class="step"><h2>${h}</h2><p>${fill(t, poets.length, poems.length)}</p></section>`).join('')}</div>`;
+/* ── 퀴즈: 한국어판과 같은 짜임. 한자 고르기 대신 한자의 뜻을 묻는다. 푼 기록은 두 언어가 따로 남는다 ── */
+let game = null;
+const shuffle = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.floor(Math.random() * i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const onceChars = p => p.chars.filter(([c, n]) => !n.startsWith('(') && p.lines.reduce((k, l) => k + l.han.split(c).length - 1, 0) === 1);
+const words = n => plain(n).split(/[^a-z]+/).filter(w => w && !['to', 'a', 'the', 'of', 'in', 'on', 'and', 'be', 'very'].includes(w));
+const kin = n => { const w = words(n); return new Set([...w, ...T.same.filter(g => g.some(x => w.includes(x))).flat()]); }; // 뜻이 비슷한 말은 보기에 함께 내지 않는다
+const say = (p, l) => (p.korean ? l.ko : l.py).join(' ');
+const make = {
+  story(i) { const t = trivia[i]; return {kind: 'story', key: 's' + i, p: P[t.poem], ask: t.q, right: t.a[0], opts: shuffle(t.a), why: t.why}; },
+  poet(p) {
+    const n = p.lines.length, i = n > 4 ? n - 2 : 0, a = A[p.poet];
+    return {kind: 'poet', key: 'p' + p.id, p, ask: T.qPoet, show: `<p class="tr">${p.lines[i].tr}<br>${p.lines[i + 1].tr}</p>`, right: a.name, opts: shuffle([a.name, ...shuffle(poets.filter(x => x !== a && x.land === a.land && x.id !== 'hanakbu')).slice(0, 3).map(x => x.name)]), why: `${fill(T.qWhyPoet, a.name, p.title)} ${a.one}.`};
+  },
+  next(p) {
+    const long = l => l.han.length > 3, can = p.lines.slice(1).map((_, i) => i).filter(i => long(p.lines[i]) && long(p.lines[i + 1])), i = shuffle(can)[0], l = p.lines[i], ans = p.lines[i + 1];
+    const others = shuffle(poems.filter(x => x.poet !== p.poet)).slice(0, 2).map(x => shuffle(x.lines.filter(long))[0].tr);
+    return {kind: 'next', key: 'n' + p.id, p, ask: T.qNext, show: `<p class="han qh" lang="zh-Hant">${l.han}</p><p class="sub">${say(p, l)}</p><p class="tr">${l.tr}</p>`, right: ans.tr, opts: shuffle([ans.tr, ...others]), why: fill(T.qWhyNext, A[p.poet].name, p.title, ans.han, say(p, ans))};
+  },
+  mean(p) {
+    const [c, n, d] = shuffle(onceChars(p))[0], l = p.lines.find(x => x.han.includes(c)), k = l.han.indexOf(c), used = kin(n), wrong = [];
+    for (const [, m] of shuffle(poems.flatMap(onceChars))) { if (wrong.length === 3) break; const w = kin(m); if (![...w].some(x => used.has(x))) { w.forEach(x => used.add(x)); wrong.push(m); } }
+    const cells = [...l.han].map((x, i) => `<span class="c${i === k ? ' r' : ''}"><span class="han" lang="zh-Hant">${x}</span><small>${(p.korean ? l.ko : l.py)[i]}</small></span>`).join('');
+    return {kind: 'mean', key: 'b' + p.id, p, ask: T.qMean, show: `<div class="poem world rh"><div class="cs">${cells}</div></div><p class="tr">${l.tr}</p>`, right: n, opts: shuffle([n, ...wrong]), why: fill(T.qWhyMean, A[p.poet].name, p.title, c, (p.korean ? l.ko : l.py)[k], d)};
+  }
+};
+function newGame() {
+  const seen = store.get('quizSeen.' + LANG, []), taken = new Set();
+  const fresh = (list, key, id) => { const open = list.filter(x => !taken.has(id(x))), free = open.filter(x => !seen.includes(key + (x.id ?? x))), x = shuffle(free.length ? free : open)[0]; taken.add(id(x)); return x; };
+  const tale = () => make.story(fresh(trivia.map((_, i) => i), 's', i => trivia[i].poem)), pick = (k, key, list) => make[k](fresh(list, key, p => p.id));
+  const qs = [tale(), pick('next', 'n', poems.filter(p => p.id !== 'jukjuk' && p.id !== 'garyeon')), pick('mean', 'b', poems.filter(p => onceChars(p).length)), pick('poet', 'p', poems.filter(p => p.poet !== 'hanakbu')), tale()];
+  store.set('quizSeen.' + LANG, [...qs.map(q => q.key), ...seen].slice(0, 60)); game = {qs, i: 0, got: []};
+}
+function quizBody() {
+  const rec = store.get('quizRec.' + LANG, {n: 0, ok: 0});
+  if (!game) return `<h1>${T.quizH}</h1><p style="margin-top:10px">${T.qIntro}</p><button class="btn big" data-z="new">${T.qStart}</button>${rec.n ? `<p class="sub" style="margin-top:22px">${fill(T.qRec, rec.n, rec.ok)}</p>` : ''}`;
+  const {qs, i, got} = game;
+  if (i === qs.length) {
+    const ok = qs.filter((q, k) => got[k] === q.right).length;
+    return `<h1 id="qt" tabindex="-1">${fill(T.qDone, ok)}</h1><p style="margin-top:10px">${T.qMsg[ok === 5 ? 2 : ok > 2 ? 1 : 0]}</p><div class="row" style="margin:20px 0 30px"><button class="btn big" data-z="new">${T.qMore}</button></div>
+      <h2>${T.qMet}</h2><ul class="list">${qs.map((q, k) => `<li><a href="#poem-${q.p.id}"><h3>${name(q.p)}</h3><p>${A[q.p.poet].name} · ${got[k] === q.right ? T.qGot : T.qAgain}</p></a></li>`).join('')}</ul>`;
+  }
+  const q = qs[i], my = got[i];
+  return `<p class="sub" style="margin:0 0 6px">${i + 1} / ${qs.length} · ${T.qKind[q.kind]}</p><h1 class="qq" id="qt" tabindex="-1">${q.ask}</h1>${q.show ? `<div class="qshow">${q.show}</div>` : ''}
+    <div class="opts">${q.opts.map((o, k) => `<button class="opt${my == null ? '' : o === q.right ? ' ok' : o === my ? ' no' : ''}" data-z="${k}"${my == null ? '' : ' disabled'}><span>${o}</span>${my == null ? '' : o === q.right ? `<b>${T.qOk}</b>` : o === my ? `<b>${T.qMine}</b>` : ''}</button>`).join('')}</div>
+    ${my == null ? '' : `<div class="why" id="why" tabindex="-1"><h2>${my === q.right ? T.qYes : T.qNo}</h2><p>${q.why}</p><div class="row"><button class="btn" data-z="go">${i + 1 < qs.length ? T.qNextBtn : T.qEnd}</button><a class="btn line" href="#poem-${q.p.id}">${fill(T.qRead, q.p.title)}</a></div></div>`}`;
+}
+const quiz = () => `<div class="wrap" id="qz">${quizBody()}</div>`;
+function play(z) {
+  if (z === 'new') newGame(); else if (z === 'go') game.i++;
+  else {
+    const q = game.qs[game.i], rec = store.get('quizRec.' + LANG, {n: 0, ok: 0}); if (game.got[game.i] != null) return;
+    game.got[game.i] = q.opts[z]; store.set('quizRec.' + LANG, {n: rec.n + 1, ok: rec.ok + (q.opts[z] === q.right)});
+  }
+  $('qz').innerHTML = quizBody(); const w = $('why');
+  if (w) { w.focus({preventScroll: true}); w.scrollIntoView({block: 'nearest'}); } else { scrollTo(0, 0); $('qt')?.focus({preventScroll: true}); }
+}
+
+/* ── 설치 안내, 앱 소개 ── */
+const ico = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, dot = (x, y) => `<circle cx="${x}" cy="${y}" r="2" fill="currentColor" stroke="none"/>`;
+const ICO = {share: ico('<path d="M12 15V3M8 6.500l4-3.500 4 3.500M8 10H5v11h14V10h-3"/>'), more: ico(dot(5, 12) + dot(12, 12) + dot(19, 12)), dots: ico(dot(12, 5) + dot(12, 12) + dot(12, 19)), menu: ico('<path d="M4 6h16M4 12h16M4 18h16"/>')};
+let ask = null; // 안드로이드 크롬이 바로 설치를 허락할 때만 생긴다
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; if ($('inst')) $('inst').hidden = false; });
+addEventListener('appinstalled', () => { ask = null; if ($('inst')) $('inst').hidden = true; });
+const steps = l => `<ol class="how">${l.map(x => `<li><div>${x.replace(/\{(\w+)\}/g, (_, k) => ICO[k])}</div></li>`).join('')}</ol>`;
+function install() {
+  const I = T.install, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const apple = `<section class="step"><h2>${I.apple[0]}</h2><p>${I.apple[1]}</p>${steps(I.apple[2])}</section>`;
+  const android = `<section class="step"><h2>${I.android}</h2><button class="btn" id="inst"${ask ? '' : ' hidden'}>${I.now}</button>${[I.chrome, I.samsung].map(([h, l]) => `<h3>${h}</h3>${steps(l)}`).join('')}<p>${I.after}</p></section>`;
+  return `<div class="wrap"><h1>${I.h}</h1><p style="margin-top:10px">${I.p}</p>${ios ? apple + android : android + apple}
+  <section class="step"><h2>${I.lost[0]}</h2><p>${I.lost[1]}</p><p>${I.lost[2]}</p><button class="btn line" id="copy">${I.copy}</button><p class="sub" id="copied" role="status" style="margin-top:10px"></p></section>
+  <section class="step"><h2>${I.know[0]}</h2><p>${I.know[1]}</p></section></div>`;
+}
+function about() {
+  const sec = ([h, t]) => `<section class="step"><h2>${h}</h2><p>${fill(t, poets.length, poems.length)}</p></section>`, [what, ...rest] = T.aboutS;
+  return `<div class="wrap"><h1>${T.aboutH}</h1>${sec(what)}
+  <section class="step"><h2>${T.menuH}</h2><p>${T.menuP}</p><ul class="list">${T.menuL.map(([h, n, t]) => `<li><a href="#${h}"><h3>${n}</h3><p>${t}</p></a></li>`).join('')}</ul></section>
+  <section class="step"><h2>${T.useH}</h2>${steps(T.use)}<a class="btn" href="#poem-jeongyasa">${T.useGo}</a></section>
+  <section class="step noapp"><h2>${T.instH}</h2><p>${T.instHome}</p><a class="btn" href="#install">${T.instGo}</a></section>${rest.map(sec).join('')}</div>`;
+}
 
 /* ── 화면 전환 ── */
-const pages = {home, basics, poets: poetList, themes: themeList, find, mine, about}, sub = {poem, poet, theme}, tab = {poem: '', poet: 'poets', theme: 'themes'};
+const pages = {home, basics, poets: poetList, themes: themeList, find, quiz, mine, install, about}, sub = {poem, poet, theme}, tab = {poem: '', poet: 'poets', theme: 'themes'};
 let first = true, last = '';
 function route() {
+  if (location.hash === '#quiz' && game?.i === 5) game = null;
   const h = location.hash.slice(1) || 'home', [k, ...rest] = h.split('-'), html = rest.length && sub[k] ? sub[k](rest.join('-')) : pages[h]?.();
   view.innerHTML = (html || home()) + `<footer><p><b>${T.brand}</b><br>${fill(T.count, poets.length, poems.length)}</p>${out(CHANNEL + '?sub_confirmation=1', T.subscribe, 'on')}<p class="copy">${T.foot}<br>${T.footNote}<br><a href="#about">${T.about}</a></p></footer>`;
   const cur = rest.length ? tab[k] : html ? h : 'home';
@@ -142,13 +223,19 @@ function visit(h) {
 }
 view.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const box = $('poem');
-  if (b.dataset.q) { setQuery(b.dataset.q); if ($('q')) $('q').value = query; else location.hash = 'find'; }
+  if (b.dataset.z) play(b.dataset.z);
+  else if (b.dataset.q) { setQuery(b.dataset.q); if ($('q')) $('q').value = query; else location.hash = 'find'; }
   else if (b.dataset.t) {
     const on = b.getAttribute('aria-pressed') !== 'true', rh = b.dataset.t === 'rh'; b.setAttribute('aria-pressed', on);
     box.classList.toggle(b.dataset.t, rh ? on : !on); if (rh) $('rhint').hidden = !on; box.querySelectorAll('.open').forEach(x => x.classList.remove('open'));
   }
   else if (b.dataset.r) { view.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); box.classList.toggle('asko', b.dataset.r === 'ko'); box.classList.toggle('aspy', b.dataset.r === 'py'); }
   else if (b.classList.contains('ln')) b.classList.toggle('open');
+  else if (b.id === 'inst' && ask) { ask.prompt(); ask = null; b.hidden = true; }
+  else if (b.id === 'copy') {
+    const url = location.origin + location.pathname, note = t => { if ($('copied')) $('copied').textContent = t; };
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => note(T.install.copied), () => note(T.install.manual + url));
+  }
   else if (b.id === 'fav') { const id = location.hash.slice(6), f = store.get('fav', []), has = f.includes(id); store.set('fav', has ? f.filter(x => x !== id) : [id, ...f]); b.setAttribute('aria-pressed', !has); b.textContent = has ? T.save : T.saved; }
 });
 view.addEventListener('submit', e => { e.preventDefault(); setQuery($('q').value); $('q').blur(); });
@@ -170,13 +257,14 @@ function fit() {
 fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
 
 const load = u => fetch(u).then(r => { if (!r.ok) throw Error(u); return r.json(); });
-Promise.all([load('data/poems.json'), load('data/poets.json'), load('data/themes.json'), ...['poems', 'poets', 'themes', 'ui'].map(n => load(`data/${LANG}/${n}.json`))]).then(([bp, ba, bt, ep, ea, et, ui]) => {
+Promise.all([load('data/poems.json'), load('data/poets.json'), load('data/themes.json'), ...['poems', 'poets', 'themes', 'ui', 'quiz'].map(n => load(`data/${LANG}/${n}.json`)), load('data/quiz.json')]).then(([bp, ba, bt, ep, ea, et, ui, eq, bq]) => {
   T = ui;
-  poets = ba.filter(a => ea[a.id]).map(a => ({...a, ...ea[a.id], life: a.life.replace('세기', 'th century'), periods: ea[a.id].periods.map((x, i) => [...x, a.periods[i][3].filter(q => ep[q])])}));
+  poets = ba.filter(a => ea[a.id]).map(a => ({...a, ...ea[a.id], life: ea[a.id].life || a.life.replace('세기', 'th century'), periods: ea[a.id].periods.map((x, i) => [...x, a.periods[i][3].filter(q => ep[q])])}));
   A = Object.fromEntries(poets.map(a => [a.id, a]));
   poems = bp.filter(p => ep[p.id]).map(p => { const e = ep[p.id]; return {...p, variant: '', ...e, korean: A[p.poet].land === '한국', video: p.video, vt: e.video, chars: e.chars.map((x, i) => [p.chars[i][0], ...x]), lines: e.lines.map(([py, tr], i) => ({han: p.lines[i][0], ko: [...p.lines[i][1]].map(roman), py: py.split(' '), tr}))}; });
   P = Object.fromEntries(poems.map(p => [p.id, p]));
   themes = bt.filter(t => et[t.id]).map(t => ({...t, name: et[t.id][0], text: et[t.id][1], poems: t.poems.filter(i => P[i])}));
+  trivia = eq.map((q, i) => ({...q, poem: bq[i].poem}));
   addEventListener('hashchange', route); route();
 }).catch(e => { console.error(e); view.innerHTML = `<p class="pad">${view.dataset.fail}</p>`; });
 }

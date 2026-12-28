@@ -144,30 +144,115 @@
   ],
   "alt": "Meng Hao-jan"
  },
- "yujongwon": {
-  "name": "Liu Zongyuan",
+ "dumu": {
+  "name": "Du Mu",
   "era": "Tang dynasty",
-  "nick": "Liu of Hedong",
-  "one": "The exile who fished alone in the snow",
-  "bio": "He passed the highest examination at 21 and became a leader of a reform movement. When it failed, he was banished to Yongzhou in the south, where he spent ten years and wrote outstanding prose and poems.",
+  "nick": "“Little Du”",
+  "one": "The poet who let a candle weep at a parting",
+  "bio": "He lived as the Tang dynasty was in decline. To tell him apart from Du Fu, people call him “Little Du.” He excelled at short poems of seven characters a line and was as famous as Li Shangyin.",
   "periods": [
    [
-    "Before 805",
-    "A young reformer",
-    "As an official in Chang’an, he tries to change an old system."
+    "833–835",
+    "A young official in Yangzhou",
+    "He drafts documents for the governor in this lively city and leaves a farewell poem when he moves to Chang’an."
    ],
    [
-    "805–815",
-    "Exile in Yongzhou",
-    "He loses his mother there and keeps writing in poor health."
+    "After 842",
+    "Governor of provincial towns",
+    "He governs Huangzhou, Chizhou and other districts."
    ],
    [
-    "815–819",
-    "Governor of Liuzhou",
-    "He governs a district even farther south and dies at 47 by the traditional count."
+    "Last years",
+    "Back in Chang’an",
+    "He returns to a post in the capital and ends his life there."
+   ],
+   [
+    "Undated poems",
+    "On the road in the rain",
+    "It is handed down as his, but no one knows when it was written."
    ]
   ],
-  "alt": "Yu Jongwon"
+  "alt": "Tu Mu Du Mok"
+ },
+ "lishangyin": {
+  "name": "Li Shangyin",
+  "era": "Tang dynasty",
+  "nick": "Yishan",
+  "one": "The poet of a longing no one can explain",
+  "bio": "A poet of the late Tang. Caught between two political factions, he spent his life in low posts. He wrote beautiful poems with layer upon layer of hidden meaning and simply called several of them “Untitled.”",
+  "periods": [
+   [
+    "837",
+    "Passing the examinations",
+    "His talent is recognized early, and he passes while still young."
+   ],
+   [
+    "After that",
+    "A man between two factions",
+    "It is said that his marriage made both sides suspicious of him."
+   ],
+   [
+    "Undated poems",
+    "A thousand-year riddle",
+    "People still disagree about what these poems describe."
+   ]
+  ],
+  "alt": "Li Shang-yin Yi Sangeun"
+ },
+ "caozhi": {
+  "name": "Cao Zhi",
+  "era": "Wei, Three Kingdoms period",
+  "nick": "Zijian",
+  "one": "The gifted brother of an emperor",
+  "bio": "He was a son of Cao Cao, the famous warlord of the Three Kingdoms. He could finish a piece of writing as soon as he took up the brush, but he could not control his drinking and lost the succession to his brother Cao Pi.",
+  "periods": [
+   [
+    "Boyhood",
+    "The genius his father loved",
+    "He climbs a terrace, takes up the brush and astonishes his father by finishing at once."
+   ],
+   [
+    "After 220",
+    "One brother emperor, the other a subject",
+    "The men who helped him are executed, and his rank is lowered."
+   ],
+   [
+    "Last years",
+    "Like a tumbleweed",
+    "He is moved three times in eleven years and dies at 41 by the traditional count."
+   ]
+  ],
+  "alt": "Tsao Chih Jo Sik"
+ },
+ "jeong": {
+  "name": "Jeong Yak-yong",
+  "era": "Joseon dynasty",
+  "nick": "Dasan, “Tea Mountain”",
+  "one": "The scholar-poet who saw the people from his place of exile",
+  "bio": "He was a favorite official of King Jeongjo. In the persecution of Catholics in 1801 he was sent into exile, which lasted into its eighteenth year. In that long time he wrote a great number of books, and poems too.",
+  "periods": [
+   [
+    "1789–1800",
+    "In the service of King Jeongjo",
+    "He passes the civil examination, works close to the king and serves as a secret royal inspector."
+   ],
+   [
+    "1801",
+    "Two roads into exile",
+    "In spring he is sent to Janggi. In winter he sets off south again, together with his brother."
+   ],
+   [
+    "1801–1818",
+    "The years in Gangjin",
+    "His exile begins in a room at an inn and ends at a thatched house on Mount Dasan."
+   ],
+   [
+    "1818–1836",
+    "Home at Majae",
+    "He returns home and spends his old age revising his books."
+   ]
+  ],
+  "alt": "Dasan Chong Yagyong Jeong Yagyong"
  },
  "yi": {
   "name": "Yi Sun-sin",
@@ -199,36 +284,6 @@
   ],
   "alt": "Admiral Yi Sunsin Lee Sun-shin"
  },
- "jeongjisang": {
-  "name": "Jeong Ji-sang",
-  "era": "Goryeo dynasty",
-  "nick": "Namho, “South Lake”",
-  "one": "The poet who added tears to the Taedong River",
-  "bio": "He came from the Western Capital, today’s Pyongyang, and was one of the finest poets of Goryeo. When the monk Myocheong rebelled, he was put to death in the capital by Kim Bu-sik.",
-  "periods": [
-   [
-    "Youth",
-    "A gifted boy of the Western Capital",
-    "He grows up by the Taedong River, becomes known for his poems and passes the examinations."
-   ],
-   [
-    "At court",
-    "An official who speaks up",
-    "He writes for the king and gives him frank advice."
-   ],
-   [
-    "1135",
-    "Myocheong’s rebellion",
-    "As a man of the Western Capital, he is accused of being involved and loses his life."
-   ],
-   [
-    "Undated poems",
-    "Farewell on the Taedong",
-    "Some say that he wrote it when he was young, but this is not certain."
-   ]
-  ],
-  "alt": "Chong Chi-sang"
- },
  "hwang": {
   "name": "Hwang Jini",
   "era": "Joseon dynasty",
@@ -259,6 +314,312 @@
   ],
   "alt": "Hwang Jin-i Hwang Chini"
  },
+ "nami": {
+  "name": "Nam I",
+  "era": "Joseon dynasty",
+  "nick": "General Nam I",
+  "one": "The young general who died at 28",
+  "bio": "He won honors against the rebellion of Yi Si-ae and in the campaign against the Jurchens, and became minister of war in his twenties. After King Sejo died he was accused of treason and executed. Nami Island on the Bukhan River is said to be named after him.",
+  "periods": [
+   [
+    "1467",
+    "A hero of the state",
+    "He fights in the front line against the rebels and in the northern campaign."
+   ],
+   [
+    "1468",
+    "The autumn of the comet",
+    "Words he spoke about a comet are used against him. Yu Ja-gwang accuses him, and he is put to death."
+   ],
+   [
+    "1818",
+    "Cleared after 350 years",
+    "In the reign of King Sunjo the injustice is recognized and his rank is restored."
+   ]
+  ],
+  "alt": "General Nami"
+ },
+ "doyeonmyeong": {
+  "name": "Tao Yuanming",
+  "era": "Eastern Jin and Liu Song",
+  "nick": "Master Five Willows",
+  "one": "The poet who left office and went back to his fields",
+  "bio": "Poverty drove him to take office several times, but at 41 by the traditional count he gave it up and went home. The plain, calm poems he wrote as a farmer became the root of later poetry about country life.",
+  "periods": [
+   [
+    "Youth",
+    "Between office and field",
+    "Because he is poor, he takes a post, leaves it, and takes another."
+   ],
+   [
+    "405",
+    "Let me go home",
+    "After some eighty days as magistrate of Pengze he resigns and writes “The Return.” The story goes that he would not bow for five pecks of rice."
+   ],
+   [
+    "After his return",
+    "Chrysanthemums and wine",
+    "He plows his own fields, drinks, and writes poems."
+   ]
+  ],
+  "alt": "Tao Qian Tao Chien Do Yeonmyeong"
+ },
+ "hajijang": {
+  "name": "He Zhizhang",
+  "era": "Tang dynasty",
+  "nick": "The Wild Man of Siming",
+  "one": "The poet who came home when he was past eighty",
+  "bio": "He held high office and dearly loved wine. When he met Li Bai, it is said, he called him “an immortal banished from heaven” and traded the golden tortoise on his belt for wine.",
+  "periods": [
+   [
+    "Youth",
+    "Leaving home",
+    "He passes the examinations and serves for many years in Chang’an."
+   ],
+   [
+    "In Chang’an",
+    "The man who recognized Li Bai",
+    "He is said to have been amazed when he read Li Bai’s poems."
+   ],
+   [
+    "744",
+    "Homeward",
+    "He lays down his office, returns to his village and dies the same year."
+   ]
+  ],
+  "alt": "Ho Chih-chang Ha Jijang"
+ },
+ "jiadao": {
+  "name": "Jia Dao",
+  "era": "Tang dynasty",
+  "nick": "“Slave to poetry”",
+  "one": "The poet who struggled for years over a word",
+  "bio": "He was a monk in his youth and later returned to lay life. He failed the examinations again and again and was poor all his life. He became famous for the pains he took to choose a single word.",
+  "periods": [
+   [
+    "Youth",
+    "The monk Wuben",
+    "He lives in a temple and writes poems."
+   ],
+   [
+    "In Chang’an",
+    "To push or to knock?",
+    "Han Yu recognizes his talent. He gives up the monk’s life and tries for the examinations."
+   ],
+   [
+    "Last years",
+    "A small-town official",
+    "He ends his life in low posts in distant provinces."
+   ],
+   [
+    "Undated poems",
+    "Clouds, moon and a gate",
+    "No one knows when these poems were written."
+   ]
+  ],
+  "alt": "Chia Tao Ga Do"
+ },
+ "yujongwon": {
+  "name": "Liu Zongyuan",
+  "era": "Tang dynasty",
+  "nick": "Liu of Hedong",
+  "one": "The exile who fished alone in the snow",
+  "bio": "He passed the highest examination at 21 and became a leader of a reform movement. When it failed, he was banished to Yongzhou in the south, where he spent ten years and wrote outstanding prose and poems.",
+  "periods": [
+   [
+    "Before 805",
+    "A young reformer",
+    "As an official in Chang’an, he tries to change an old system."
+   ],
+   [
+    "805–815",
+    "Exile in Yongzhou",
+    "He loses his mother there and keeps writing in poor health."
+   ],
+   [
+    "815–819",
+    "Governor of Liuzhou",
+    "He governs a district even farther south and dies at 47 by the traditional count."
+   ]
+  ],
+  "alt": "Yu Jongwon"
+ },
+ "choe": {
+  "name": "Choe Chi-won",
+  "era": "Silla",
+  "nick": "Goun, “Lonely Cloud”",
+  "one": "The genius who crossed the sea at twelve",
+  "bio": "At twelve he left to study in Tang China, and at eighteen he passed the examination there. A proclamation he wrote during the Huang Chao rebellion made him famous. But back in Silla he could not carry out his hopes.",
+  "periods": [
+   [
+    "868–884",
+    "A student in Tang China",
+    "He crosses the sea alone, studies, passes the examination and serves there as an official."
+   ],
+   [
+    "After 885",
+    "Back in Silla",
+    "He sends the throne proposals to set the country right, but they are not accepted."
+   ],
+   [
+    "Last years",
+    "To Mount Gaya",
+    "He gives up office and goes into the mountains. No one knows when he died."
+   ],
+   [
+    "Undated poems",
+    "A rainy autumn night",
+    "Some say that he wrote it in Tang China, and others that he wrote it after his return."
+   ]
+  ],
+  "alt": "Choi Chi-won Choe Chiwon"
+ },
+ "jeongjisang": {
+  "name": "Jeong Ji-sang",
+  "era": "Goryeo dynasty",
+  "nick": "Namho, “South Lake”",
+  "one": "The poet who added tears to the Taedong River",
+  "bio": "He came from the Western Capital, today’s Pyongyang, and was one of the finest poets of Goryeo. When the monk Myocheong rebelled, he was put to death in the capital by Kim Bu-sik.",
+  "periods": [
+   [
+    "Youth",
+    "A gifted boy of the Western Capital",
+    "He grows up by the Taedong River, becomes known for his poems and passes the examinations."
+   ],
+   [
+    "At court",
+    "An official who speaks up",
+    "He writes for the king and gives him frank advice."
+   ],
+   [
+    "1135",
+    "Myocheong’s rebellion",
+    "As a man of the Western Capital, he is accused of being involved and loses his life."
+   ],
+   [
+    "Undated poems",
+    "Farewell on the Taedong",
+    "Some say that he wrote it when he was young, but this is not certain."
+   ]
+  ],
+  "alt": "Chong Chi-sang"
+ },
+ "isaek": {
+  "name": "Yi Saek",
+  "era": "Goryeo dynasty",
+  "nick": "Mogeun",
+  "one": "The great scholar who stood between two dynasties",
+  "bio": "He studied and passed the examinations in Yuan China, then came home to Goryeo and taught a great many students. Both Jeong Mong-ju and Jeong Do-jeon learned from him.",
+  "periods": [
+   [
+    "Youth",
+    "Study in Yuan China",
+    "He travels back and forth on the long road north and passes the examinations."
+   ],
+   [
+    "In Goryeo’s service",
+    "Teacher at the national academy",
+    "He revives the school and raises a new generation of scholars."
+   ],
+   [
+    "After 1392",
+    "A vanished kingdom",
+    "When Goryeo falls, he accepts no office from Joseon and dies after years of wandering."
+   ],
+   [
+    "Undated poems",
+    "In an old capital, and at home",
+    "One recalls the kingdom of Goguryeo in Pyongyang. The other is about a lazy morning."
+   ]
+  ],
+  "alt": "Lee Saek Mokeun"
+ },
+ "okbong": {
+  "name": "Yi Ok-bong",
+  "era": "Joseon dynasty",
+  "nick": "Okbong, “Jade Peak”",
+  "one": "The poet whose longing wore down the road of dreams",
+  "bio": "She was a daughter of Yi Bong, a man of royal descent, by a secondary wife, and became the secondary wife of Jo Won. It is said that she was sent away because of a poem and lived on in loneliness. A little over thirty of her poems remain.",
+  "periods": [
+   [
+    "Youth",
+    "A daughter who writes poems",
+    "It is said that her father treasured her talent and taught her to write."
+   ],
+   [
+    "After her marriage",
+    "A promise to give up the brush",
+    "She is said to have married on the promise that she would write no more poems."
+   ],
+   [
+    "As the story goes",
+    "After the separation",
+    "One poem written to help a neighbor causes her to be sent away, and she longs for her husband."
+   ],
+   [
+    "Undated poems",
+    "A morning with a magpie",
+    "No one knows when this poem was written."
+   ]
+  ],
+  "alt": "Lee Ok-bong Yi Okbong",
+  "life": "late 16th century"
+ },
+ "heo": {
+  "name": "Heo Nanseolheon",
+  "era": "Joseon dynasty",
+  "nick": "Nanseolheon, “Orchid and Snow”",
+  "one": "The brilliant poet who died at 27",
+  "bio": "She was the elder sister of Heo Gyun, known as the author of The Tale of Hong Gildong. She lost her two children one after the other and died at 27. Her brother collected her poems, and they were first widely loved in China.",
+  "periods": [
+   [
+    "Childhood",
+    "A poet at eight",
+    "She becomes known for her writing while still a little girl."
+   ],
+   [
+    "After her marriage",
+    "The loss of two children",
+    "In a hard married life she loses first her daughter and then her son."
+   ],
+   [
+    "1589",
+    "Twenty-seven",
+    "It is said that she asked for her writings to be burned. The next year her brother Heo Gyun gathers what is left."
+   ],
+   [
+    "Undated poems",
+    "A poor girl’s winter night",
+    "No one knows when this poem was written."
+   ]
+  ],
+  "alt": "Ho Nansorhon Heo Chohui"
+ },
+ "chusa": {
+  "name": "Kim Jeong-hui",
+  "era": "Joseon dynasty",
+  "nick": "Chusa",
+  "one": "The man who perfected his brush in exile",
+  "bio": "He was a scholar and calligrapher famous for the “Chusa style.” At 55 he was exiled to Jeju Island and spent more than eight years there. That is where he painted Sehando, “Winter Scene.”",
+  "periods": [
+   [
+    "Youth",
+    "A gifted son of a great family",
+    "At 24 he travels to Beijing and makes friends with leading scholars."
+   ],
+   [
+    "1840–1848",
+    "Exile on Jeju",
+    "Living inside a hedge of thorns, he receives the news of his wife’s death."
+   ],
+   [
+    "Last years",
+    "The old man of Gwacheon",
+    "After one more exile he lives in Gwacheon, writing with his brush."
+   ]
+  ],
+  "alt": "Chusa Kim Jeonghui Kim Chong-hui"
+ },
  "satgat": {
   "name": "Kim Satgat",
   "era": "Joseon dynasty",
@@ -288,5 +649,272 @@
    ]
   ],
   "alt": "Kim Sakkat Kim Byeongyeon"
+ },
+ "baekgeoi": {
+  "name": "Bai Juyi",
+  "era": "Tang dynasty",
+  "nick": "Letian · Hermit of Xiangshan",
+  "one": "The poet who used words that everyone understands",
+  "bio": "In simple language he wrote of the suffering of the people, of love and of daily life. “Song of Everlasting Sorrow” and “Song of the Pipa” made him famous. In his own lifetime his poems had already spread to Korea and Japan.",
+  "periods": [
+   [
+    "800–815",
+    "An official who speaks frankly",
+    "He passes the examinations at 29 and tells even the emperor, in poems, of the people’s hardship."
+   ],
+   [
+    "815–818",
+    "Sent away to Jiangzhou",
+    "He demands an inquiry into the murder of a chief minister and is demoted to a minor post in Jiangzhou. There he writes “Song of the Pipa.”"
+   ],
+   [
+    "822–824",
+    "Spring in Hangzhou",
+    "As governor he builds a dike on the lake to store water for the farms."
+   ],
+   [
+    "829–846",
+    "The old man of Luoyang",
+    "He settles in Luoyang with wine, zither and poetry as his friends and lives to 75."
+   ]
+  ],
+  "alt": "Po Chu-i Bo Juyi Baek Geoi"
+ },
+ "sodongpa": {
+  "name": "Su Dongpo",
+  "era": "Northern Song dynasty",
+  "nick": "Real name: Su Shi",
+  "one": "The poet who was banished three times and kept his smile",
+  "bio": "He was the leading writer of the Song dynasty, outstanding in poetry, prose and calligraphy. Political struggles drove him to Huangzhou, to Huizhou and as far as Hainan Island. Wherever he went he made friends, cooked and wrote poems.",
+  "periods": [
+   [
+    "1057–1079",
+    "A young talent and the lake of Hangzhou",
+    "He passes the examinations at 22. Opposed to the new policies, he goes to the provinces and works in Hangzhou."
+   ],
+   [
+    "1079–1084",
+    "Prison and exile in Huangzhou",
+    "He is jailed for slandering the court in his poems and then banished to Huangzhou. He farms an eastern slope and takes the name Dongpo, “East Slope.”"
+   ],
+   [
+    "1085–1093",
+    "Back at court",
+    "He holds high office again, returns to govern Hangzhou and builds a dike on West Lake."
+   ],
+   [
+    "1094–1101",
+    "To the far south",
+    "Nearly sixty, he is banished to Huizhou and then across the sea to Hainan. He dies on the way home after his release."
+   ]
+  ],
+  "alt": "Su Shi Su Tung-po So Dongpa"
+ },
+ "gojeok": {
+  "name": "Gao Shi",
+  "era": "Tang dynasty",
+  "nick": "Dafu",
+  "one": "The frontier poet whose road opened near fifty",
+  "bio": "He wandered in poverty when he was young, entered office late and rose to high rank. In a strong voice he wrote of the wind of the frontier and the hearts of its soldiers.",
+  "periods": [
+   [
+    "Youth",
+    "A poor traveler",
+    "For many years he wanders without success. At one time he travels with Li Bai and Du Fu."
+   ],
+   [
+    "After 749",
+    "A late start in office",
+    "He takes a low post, gives it up and joins a general on the western frontier."
+   ],
+   [
+    "755–765",
+    "A commander in wartime",
+    "He distinguishes himself in the An Lushan Rebellion and becomes a military governor. He also helps Du Fu, who is living in Chengdu."
+   ]
+  ],
+  "alt": "Kao Shih Go Jeok"
+ },
+ "maenggyo": {
+  "name": "Meng Jiao",
+  "era": "Tang dynasty",
+  "nick": "Dongye",
+  "one": "The poor poet who passed at forty-six",
+  "bio": "He was poor all his life and failed the examinations again and again. He carved and polished his words into cold, sharp poems, and Han Yu admired him. His “Song of the Wandering Son,” about his mother, is widely loved.",
+  "periods": [
+   [
+    "Before 796",
+    "One failure after another",
+    "Past forty he is still failing the examinations and writing poems in poverty."
+   ],
+   [
+    "796",
+    "One day in Chang’an",
+    "At forty-six he passes at last."
+   ],
+   [
+    "Last years",
+    "A small-town official",
+    "At about fifty he gets a low post in Liyang and takes care of his mother. Later he suffers the loss of his sons."
+   ]
+  ],
+  "alt": "Meng Chiao Maeng Gyo"
+ },
+ "seogeojeong": {
+  "name": "Seo Geo-jeong",
+  "era": "Joseon dynasty",
+  "nick": "Sagajeong",
+  "one": "A great writer who served six kings",
+  "bio": "He passed the examinations under King Sejong and served six kings, down to King Seongjong. For more than twenty years he was in charge of the state’s writing, and he took a leading part in compiling Dongmunseon, the great anthology of older Korean literature in Chinese characters.",
+  "periods": [
+   [
+    "1444",
+    "On the way to the Hall of Worthies",
+    "He passes the examination at 25 and enters office."
+   ],
+   [
+    "Under Sejo and Seongjong",
+    "In charge of the state’s writing",
+    "He supervises examinations and helps compile Dongmunseon and other great books."
+   ],
+   [
+    "Undated poems",
+    "A garden in spring",
+    "No one knows when this poem was written."
+   ]
+  ],
+  "alt": "So Kojong Seo Geojeong"
+ },
+ "kimsiseup": {
+  "name": "Kim Si-seup",
+  "era": "Joseon dynasty",
+  "nick": "Maewoldang",
+  "one": "The genius who burned his books and took to the road",
+  "bio": "He was known as a child prodigy, and King Sejong is said to have praised him. When King Sejo seized the throne, he turned his back on the world and wandered in the robes of a monk. He wrote Geumo sinhwa, regarded as Korea’s first collection of fiction in Chinese characters.",
+  "periods": [
+   [
+    "Childhood",
+    "A prodigy of five",
+    "It is said that he wrote poems at five and was nicknamed “Five Years Old.”"
+   ],
+   [
+    "After 1455",
+    "He burns his books and leaves",
+    "At the news that Sejo has taken the throne, he burns his books and wanders the country."
+   ],
+   [
+    "Around 1465",
+    "Mount Geumo in Gyeongju",
+    "He is thought to have written Geumo sinhwa while living there."
+   ],
+   [
+    "1493",
+    "Muryangsa Temple",
+    "He dies at 59 in Muryangsa Temple in Buyeo."
+   ],
+   [
+    "Undated poems",
+    "Clouds and a mountain",
+    "No one knows when this poem was written."
+   ]
+  ],
+  "alt": "Kim Siseup"
+ },
+ "choeho": {
+  "name": "Cui Hao",
+  "era": "Tang dynasty",
+  "nick": "The poet of “Yellow Crane Tower”",
+  "one": "The poet said to have made Li Bai put down his brush",
+  "bio": "He passed the examinations young and wrote vigorous poems after traveling to the frontier. Only about forty of his poems remain, but “Yellow Crane Tower” alone has kept his name alive for more than a thousand years.",
+  "periods": [
+   [
+    "Around 723",
+    "A young graduate",
+    "He passes the examinations at about 20."
+   ],
+   [
+    "After that",
+    "Around the frontier",
+    "He visits the military camps, and it is said that his poems grow stronger."
+   ],
+   [
+    "Undated poems",
+    "On Yellow Crane Tower",
+    "No one knows when this poem was written."
+   ]
+  ],
+  "alt": "Tsui Hao Choe Ho"
+ },
+ "hanakbu": {
+  "name": "Unknown Poets",
+  "era": "Han dynasty",
+  "nick": "Yuefu, “Music Bureau” songs",
+  "one": "The people whose names are gone and whose songs remain",
+  "bio": "The Han dynasty had a government office for music, the Yuefu, that collected songs of the people. The songs themselves are also called yuefu. Most of their authors are unknown.",
+  "periods": [
+   [
+    "Han dynasty",
+    "Collecting the songs of the people",
+    "The office gathers songs from streets and villages and sets them to instruments."
+   ],
+   [
+    "After that",
+    "Teachers of later poets",
+    "Li Bai and other later poets borrow the titles and tunes of yuefu for new poems."
+   ]
+  ],
+  "alt": "anonymous folk song yuefu",
+  "life": "2nd century BC – 3rd century AD"
+ },
+ "igyubo": {
+  "name": "Yi Gyu-bo",
+  "era": "Goryeo dynasty",
+  "nick": "Hermit of the White Clouds",
+  "one": "The Goryeo master who said a poetry demon possessed him",
+  "bio": "He loved the zither, wine and poetry so much that he called himself the Master of Three Passions. He failed the examinations several times and rose late, but became a minister of state in the end. He wrote “The Lay of King Dongmyeong,” about the founding of Goguryeo.",
+  "periods": [
+   [
+    "Youth",
+    "A genius who keeps failing",
+    "After several failures he passes at 23 but waits a long time for a post."
+   ],
+   [
+    "1193",
+    "The song of King Dongmyeong",
+    "At 26 he writes this long epic poem."
+   ],
+   [
+    "After 1237",
+    "A poet of seventy",
+    "Even after he retires, he writes poems every day."
+   ]
+  ],
+  "alt": "Lee Gyu-bo Yi Kyubo"
+ },
+ "hongnang": {
+  "name": "Hongnang",
+  "era": "Joseon dynasty",
+  "nick": "A gisaeng of Hongwon, Hamgyeong Province",
+  "one": "The woman who sent her heart with a willow branch",
+  "bio": "A gisaeng was an entertainer of low legal status. She and the famous poet Choe Gyeong-chang loved each other. Only one poem of hers remains, a sijo in Korean, but it is counted among the finest Korean love songs. Choe put it into Chinese characters.",
+  "periods": [
+   [
+    "1573",
+    "A meeting in Gyeongseong",
+    "She meets Choe, who has come to Hamgyeong Province, and they spend the winter together."
+   ],
+   [
+    "The next spring",
+    "A willow at Hamgwallyeong Pass",
+    "When he leaves for Seoul, she sends him a willow branch and a poem."
+   ],
+   [
+    "After Choe’s death",
+    "Watching over a grave",
+    "She is said to have watched over his grave and to have protected his manuscripts during the war."
+   ]
+  ],
+  "alt": "Hong Nang Hongrang Choe Gyeong-chang",
+  "life": "16th century, dates unknown"
  }
 }

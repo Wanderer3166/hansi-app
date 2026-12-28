@@ -118,5 +118,14 @@ html:lang(en) :is(h1,h2,h3,.tr,.brand){font-family:"Noto Serif","Noto Serif KR",
 .readas{align-items:center}
 .tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:16px;max-width:760px}.tones span{color:var(--sub)}.tones b{display:block;font-size:2rem;line-height:1.3;color:var(--ink)}
 .ch.turn{grid-template-columns:minmax(0,1fr)}.ch.turn dt{font-size:1rem;color:var(--seal)}
-#nav.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#nav.rows a{max-width:none;padding:8px 0 5px;min-height:44px}
-html:lang(en) .brand{font-size:min(1.25rem,calc(6.4vw/var(--z,1)))}
+#nav.rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#nav.rows a{max-width:none;padding:8px 0 5px;min-height:44px}
+html:lang(en) #top .brand{font-size:min(1.25rem,calc(5.2vw/var(--z,1)))}html:lang(en) .getapp{font-size:min(16px,calc(4.1vw/var(--z,1)))}
+.qshow .world .cs{flex-wrap:nowrap;gap:0}.qshow .world .c{flex:0 1 3.6rem;width:auto;min-width:0}.qshow .world .c small{font-size:min(1rem,calc(3.5vw/var(--z,1)))}
+
+/* 외국어판 표지: 글을 가로로 */
+html:lang(en) .ct{right:max(26px,7vw);top:clamp(64px,9vh,110px);display:block}
+html:lang(en) .ct p{writing-mode:horizontal-tb;white-space:normal;font-family:"Noto Serif",Georgia,serif;letter-spacing:0;font-size:clamp(18px,min(5vw,2.7vh),30px)}
+html:lang(en) .ct .cname{font-size:clamp(40px,min(13vw,8.4vh),110px);font-weight:700;line-height:1.05;max-width:5em}
+@media(max-aspect-ratio:1/1){html:lang(en) .ct div p{max-width:8em}}
+html:lang(en) .ct div{display:flex;align-items:center;gap:14px;padding-top:12px}html:lang(en) .cseal{writing-mode:horizontal-tb;letter-spacing:0}
+@media(max-height:480px){html:lang(en) .ct{top:14px}html:lang(en) .ct .cname{max-width:none}}

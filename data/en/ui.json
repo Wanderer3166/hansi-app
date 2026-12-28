@@ -48,21 +48,21 @@
  "sceneOf": "Scene from “{0}”",
  "what": "What is hansi?",
  "whatText": "Hansi (漢詩) are poems written in classical Chinese characters. Poets in China and Korea wrote them for well over a thousand years. You can enjoy them here in English, with the sound of every character.",
- "aboutBtn": "About this app",
+ "aboutBtn": "About this app and how to use it",
  "moodQ": "How do you feel today?",
  "moods": [
   "loneliness",
   "longing",
   "parting",
+  "hope",
+  "happiness",
+  "worry",
   "quiet",
-  "sorrow",
-  "love",
-  "humor",
-  "worry"
+  "pride"
  ],
  "more": "More poems",
  "videoH": "Watch the stories",
- "videoText": "Each poem is told as a story on the YouTube channel “Yi Cheolseong’s Hansi Journey.” The videos are in Korean, and many have English subtitles.",
+ "videoText": "Each poem is told as a story on the YouTube channel “Yi Cheolseong’s Hansi Journey.” The videos are in Korean, and most have English subtitles.",
  "channel": "Visit the channel",
  "subscribe": "Subscribe on YouTube",
  "sound": "Sound",
@@ -217,23 +217,27 @@
  "aboutS": [
   [
    "What it is",
-   "Hansi Journey lets you read classical poems of China and Korea in the original characters, with their sound and an English translation. You do not need to know any Chinese characters. It is free, and there is nothing to sign up for."
+   "Hansi Journey lets you read classical poems of China and Korea in the original characters, with their sound and an English translation. You do not need to know any Chinese characters. It is free, and there is nothing to sign up for. It holds {1} poems by {0} poets of China and Korea."
   ],
   [
-   "The English edition",
-   "This is an early edition with {1} poems. The Korean edition has 100, and more poems will be added here."
+   "Text size",
+   "The two buttons at the top right make the text smaller or larger. The app remembers your choice."
   ],
   [
-   "Reading a poem",
-   "Use the buttons above a poem to turn the sound and the meaning on or off. “Rhymes” colors the rhyming characters red. For Korean poems you can switch between the Korean and Mandarin readings. The two buttons at the top right make the text smaller or larger."
+   "About the translations",
+   "The translations were newly made for this app from the Korean interpretations of the YouTube channel “Yi Cheolseong’s Hansi Journey.” A classical poem can be read in more than one way, so you may find other versions elsewhere."
   ],
   [
    "About the sounds",
    "Pinyin follows standard modern Mandarin, with each character in its dictionary tone. It is not how the poets themselves spoke. Korean readings are written one syllable at a time in Revised Romanization."
   ],
   [
+   "Good to know",
+   "Your saved poems and quiz record stay on this device only. You need an internet connection to read."
+  ],
+  [
    "Copyright",
-   "© 2026 Yi Cheolseong. All rights reserved. The translations, commentary, design, pictures and code may not be copied, altered, redistributed or used commercially without permission. The original poems are old works that anyone may read and use. You are welcome to share the address of this app."
+   "© 2026 Yi Cheolseong. All rights reserved. The translations, commentary, quiz, design, pictures and code may not be copied, altered, redistributed or used commercially without permission. The original poems are old works that anyone may read and use. The fonts (Noto Sans, Noto Serif and Noto Serif KR) belong to their creators. You are welcome to share the address of this app. If you would like to use anything from it, please ask first in a comment on the YouTube channel."
   ]
  ],
  "syn": {
@@ -338,6 +342,402 @@
   ],
   "anger": [
    "angry"
+  ],
+  "generals": [
+   "general",
+   "soldier",
+   "admiral",
+   "warrior"
+  ],
+  "wild geese": [
+   "goose"
+  ],
+  "children": [
+   "child",
+   "son",
+   "daughter",
+   "kids"
+  ],
+  "wife": [
+   "marriage",
+   "husband"
+  ],
+  "brothers": [
+   "brother",
+   "sibling"
+  ],
+  "joy": [
+   "joyful",
+   "glad"
+  ],
+  "happiness": [
+   "happy"
+  ],
+  "hope": [
+   "hopeful",
+   "encouragement"
+  ],
+  "time": [
+   "years",
+   "passing"
+  ],
+  "letting go": [
+   "detachment",
+   "release"
+  ],
+  "comfort": [
+   "consolation",
+   "healing"
+  ],
+  "exile": [
+   "banished",
+   "banishment"
+  ],
+  "snow": [
+   "snowy"
+  ],
+  "boats": [
+   "ship",
+   "sailing"
+  ],
+  "seclusion": [
+   "hermit",
+   "recluse",
+   "retreat"
+  ],
+  "death": [
+   "dying",
+   "die"
+  ],
+  "food": [
+   "eating",
+   "eat"
+  ],
+  "illness": [
+   "sick",
+   "sickness",
+   "disease"
+  ],
+  "weariness": [
+   "tired",
+   "exhausted"
+  ],
+  "optimism": [
+   "positive"
+  ],
+  "beauty": [
+   "beautiful"
+  ],
+  "freedom": [
+   "free"
+  ],
+  "pride": [
+   "proud"
+  ],
+  "forest": [
+   "woods"
+  ],
+  "evening": [
+   "dusk"
+  ],
+  "sunset": [
+   "dusk"
+  ]
+ },
+ "quizH": "Hansi quiz",
+ "quizHome": "Five questions at a time. It does not matter if you get them wrong. Reading the answers brings the poems closer.",
+ "quizGo": "Take the quiz",
+ "instH": "Keep it on your phone",
+ "instHome": "Put the app on your home screen and open it with one tap. There are steps for iPhone and for Android.",
+ "instGo": "How to install",
+ "qIntro": "Five questions, mixed from four kinds: stories, the next line, the meaning of a character, and who wrote it. There is no time limit.",
+ "qStart": "Start the quiz",
+ "qRec": "So far you have answered {1} of {0} questions correctly. This record stays on this device only.",
+ "qDone": "You got {0} out of 5",
+ "qMsg": [
+  "You have just met five new poems. Take your time and read them.",
+  "Well done. Try reading these poems again.",
+  "All correct. You and these poems are already friends."
+ ],
+ "qMore": "Five more questions",
+ "qMet": "Poems you met",
+ "qGot": "Correct",
+ "qAgain": "Read again",
+ "qKind": {
+  "story": "Story",
+  "poet": "Who wrote it?",
+  "next": "The next line",
+  "mean": "The meaning of a character"
+ },
+ "qPoet": "Who wrote this poem?",
+ "qNext": "Which line comes next?",
+ "qMean": "What does the red character mean here?",
+ "qOk": "Correct answer",
+ "qMine": "Your answer",
+ "qYes": "That’s right",
+ "qNo": "Not quite",
+ "qNextBtn": "Next question",
+ "qEnd": "See the result",
+ "qRead": "Read “{0}”",
+ "qWhyPoet": "This is “{1}” by {0}.",
+ "qWhyNext": "This is “{1}” by {0}. The next line in the original is {2} ({3}).",
+ "qWhyMean": "{2} ({3}): {4}. It comes from “{1}” by {0}.",
+ "same": [
+  [
+   "sorrow",
+   "worry",
+   "sad",
+   "grieve",
+   "grief",
+   "regret",
+   "resent",
+   "lonely",
+   "unhappy"
+  ],
+  [
+   "cut",
+   "split",
+   "break",
+   "peel",
+   "carve"
+  ],
+  [
+   "return",
+   "come back"
+  ],
+  [
+   "lodge",
+   "dwell",
+   "nest",
+   "roost"
+  ],
+  [
+   "fall",
+   "hang",
+   "decline",
+   "decay",
+   "withering"
+  ],
+  [
+   "quiet",
+   "secluded",
+   "deep",
+   "silent",
+   "remote",
+   "calm",
+   "peace",
+   "leisure"
+  ],
+  [
+   "far",
+   "remote",
+   "distant"
+  ],
+  [
+   "wine",
+   "cup",
+   "pour",
+   "drink",
+   "unstrained"
+  ],
+  [
+   "guest",
+   "traveler",
+   "wanderer"
+  ],
+  [
+   "weep",
+   "tears",
+   "cry"
+  ],
+  [
+   "together",
+   "same",
+   "both"
+  ],
+  [
+   "think",
+   "longing",
+   "recall",
+   "wish",
+   "miss"
+  ],
+  [
+   "send",
+   "give",
+   "convey"
+  ],
+  [
+   "night",
+   "dusk",
+   "evening",
+   "twilight",
+   "dawn"
+  ],
+  [
+   "green",
+   "blue"
+  ],
+  [
+   "sound",
+   "noisy",
+   "roar",
+   "chatter",
+   "howl"
+  ],
+  [
+   "house",
+   "hut",
+   "room"
+  ],
+  [
+   "bright",
+   "radiance",
+   "white",
+   "clear"
+  ],
+  [
+   "alone",
+   "only",
+   "solitary"
+  ],
+  [
+   "know",
+   "recognize"
+  ],
+  [
+   "grave",
+   "bury"
+  ],
+  [
+   "foolish",
+   "clumsy"
+  ],
+  [
+   "late",
+   "old"
+  ],
+  [
+   "tower",
+   "step",
+   "railing",
+   "stone"
+  ],
+  [
+   "exhaust",
+   "end",
+   "use"
+  ],
+  [
+   "surge",
+   "float",
+   "flow",
+   "rise"
+  ],
+  [
+   "tread",
+   "step"
+  ],
+  [
+   "good",
+   "lovely",
+   "fitting"
+  ],
+  [
+   "all",
+   "every"
+  ]
+ ],
+ "menuH": "The menu",
+ "menuP": "Tap a name to go there.",
+ "menuL": [
+  [
+   "home",
+   "Today",
+   "A poem for the season, chosen fresh each day."
+  ],
+  [
+   "basics",
+   "Basics",
+   "Six short lessons on how to read a classical poem."
+  ],
+  [
+   "poets",
+   "Poets",
+   "Follow each poet’s life and read the poems written along the way."
+  ],
+  [
+   "themes",
+   "Themes",
+   "Poems gathered by subject: the moon, home, parting, wine and more."
+  ],
+  [
+   "find",
+   "Search",
+   "Search by title or poet, or by a feeling such as “loneliness.”"
+  ],
+  [
+   "quiz",
+   "Quiz",
+   "Five questions at a time."
+  ],
+  [
+   "mine",
+   "Saved",
+   "The poems you have saved and the ones you read recently."
+  ]
+ ],
+ "useH": "Reading a poem",
+ "use": [
+  "<b>Turn “Sound” and “Meaning” on or off.</b>Then tap a line to reveal only that line. It helps if you want to learn a poem by heart.",
+  "<b>Tap “Rhymes” to see the rhyming characters in red.</b>",
+  "<b>For a Korean poem, choose “Korean” or “Pinyin.”</b>It opens with the Korean reading.",
+  "<b>Tap “Save” to keep a poem under “Saved.”</b>",
+  "<b>Tap “Watch the video” to hear its story on YouTube.</b>The videos are in Korean, and most have English subtitles."
+ ],
+ "useGo": "Try it with “Quiet Night Thought”",
+ "install": {
+  "h": "Install it on your phone",
+  "p": "Do this once, and you can open the app from its picture on your home screen. It is free, and there is nothing to sign up for.",
+  "apple": [
+   "iPhone and iPad",
+   "Use Safari.",
+   [
+    "<b>Tap the Share button {share}.</b>It is at the bottom of the screen. If you do not see it, tap the three dots {more} next to the address and choose “Share.”",
+    "<b>Tap “Add to Home Screen.”</b>Scroll up the list to find it.",
+    "<b>Tap “Add” at the top right.</b>If you see “Open as Web App,” leave it on."
+   ]
+  ],
+  "android": "Android phones",
+  "now": "Install now",
+  "chrome": [
+   "In Chrome",
+   [
+    "<b>Tap the three dots {dots} at the top right.</b>",
+    "<b>Tap “Add to Home screen.”</b>It may also say “Install app.”",
+    "<b>Tap “Install.”</b>"
+   ]
+  ],
+  "samsung": [
+   "In Samsung Internet",
+   [
+    "<b>Tap the three lines {menu} at the bottom.</b>",
+    "<b>Tap “Add page to.”</b>",
+    "<b>Choose “Home screen” and tap “Add.”</b>"
+   ]
+  ],
+  "after": "If the icon is not on your home screen, look for “Hansi Journey” in the list of all apps. Press and hold it to move it to the home screen.",
+  "lost": [
+   "If you cannot find the menu",
+   "You may have opened this page inside another app, such as YouTube or a messenger. In its menu or Share button, choose “Open in browser” or “Open in Safari” and try again.",
+   "If that does not work, copy the address and paste it into Safari or Chrome."
+  ],
+  "copy": "Copy the address",
+  "copied": "The address has been copied.",
+  "manual": "Press and hold this address to copy it: ",
+  "know": [
+   "Good to know",
+   "You need an internet connection to read the poems. Poems you have already saved in the browser may not move to the installed app."
   ]
  }
 }
