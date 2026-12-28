@@ -91,7 +91,7 @@ function poem(id) {
     <p class="sub" style="margin:0"><a href="#poet-${a.id}">${a.name}</a> · ${a.era} · ${p.form}<br>${p.when}</p>
     <div class="row tools" role="group" aria-label="보기 설정"><button class="chip" data-t="norr" aria-pressed="true">독음</button><button class="chip" data-t="nott" aria-pressed="true">해석</button><button class="chip" data-t="rh" aria-pressed="false">운자</button><button class="chip" id="fav" aria-pressed="${fav}">${fav ? '담아 둔 시' : '서재에 담기'}</button></div>
     <p class="sub small" id="hint">독음이나 해석을 끄고 줄을 누르면 그 줄만 열립니다. 외울 때 써 보세요.</p>
-    <p class="sub small">이 시의 중국어 발음(병음)은 영어판에서 볼 수 있습니다. <a href="en.html#poem-${p.id}">${a.land === '한국' ? '영어판에서 「Pinyin」 누르기' : '영어판에서 보기'}</a></p>
+    <a class="btn line toen" href="en.html#poem-${p.id}"><b>병음 · 영어로 보기</b><span>${a.land === '한국' ? '영어판에서 「Pinyin」을 누르면 병음이 나옵니다' : '이 시의 중국어 발음과 영어 번역'}</span></a>
     <div class="poem" id="poem">${p.lines.map(([h, r, m], i) => `<button class="ln"><span class="cs">${[...h].map((c, k) => `<span class="c${k === h.length - 1 && p.rhyme.includes(c) ? ' r' : ''}"><span class="han">${c}</span><small>${r[k]}</small></span>`).join('')}</span><span class="tr">${m}</span>${p.draft?.includes(i) ? '<span class="draft">새로 보충한 해석</span>' : ''}</button>`).join('')}</div></div>
   <div><h2>읽기</h2>${p.note.map(x => `<p>${x}</p>`).join('')}<h2 style="margin-top:26px">배경</h2><p>${p.back}</p>
     <a class="btn" href="https://www.youtube.com/watch?v=${v}${t ? `&t=${t}s` : ''}" target="_blank" rel="noopener">영상으로 보기</a><p class="sub small" style="margin-top:8px">${vt}</p>
@@ -251,7 +251,7 @@ const about = () => `<div class="wrap"><h1>앱 소개와 사용법</h1>
     '<b>「서재에 담기」를 누르면 그 시가 서재에 모입니다.</b>',
     '<b>「영상으로 보기」를 누르면 유튜브에서 그 시 이야기가 열립니다.</b>',
     '<b>맨 아래에서 비슷한 시로 이어집니다.</b>키워드를 누르면 같은 마음의 시를 찾아 줍니다.'])}<a class="btn" href="#poem-jeongyasa">「정야사」로 해 보기</a></section>
-  <section class="step"><h2>중국어 발음이 궁금하시면</h2><p>영어판에는 한자마다 중국어 발음이 성조 표시와 함께 적혀 있습니다. 맨 위의 「English」를 누르면 보던 시가 영어판으로 이어집니다. 한국 시는 영어판에서 「Pinyin」을 누르면 중국어 발음으로 바뀝니다.</p><a class="btn line" href="en.html#poem-jeongyasa">영어판에서 「정야사」 보기</a></section>
+  <section class="step"><h2>중국어 발음과 영어 번역</h2><p>영어판에는 한자마다 중국어 발음(병음)이 성조 표시와 함께 적혀 있습니다. 시 화면의 「병음 · 영어로 보기」나 맨 위의 「English」를 누르면 보던 시가 영어판으로 이어집니다. 돌아올 때는 맨 위의 「한국어」를 누르세요. 한국 시는 영어판에서 「Pinyin」을 누르면 중국어 발음으로 바뀝니다.</p><a class="btn line" href="en.html#poem-jeongyasa">영어판에서 「정야사」 보기</a></section>
   <section class="step"><h2>글자 크기</h2><p>맨 위 오른쪽의 작은 「가」를 누르면 글자가 작아지고, 큰 「가」를 누르면 커집니다. 한 번 정해 두면 다음에도 그대로입니다.</p></section>
   <section class="step noapp"><h2>휴대폰에 두고 쓰기</h2><p>홈 화면에 설치하면 주소를 찾지 않고 바로 열 수 있습니다.</p><a class="btn" href="#install">설치 방법 보기</a></section>
   <section class="step"><h2>알아 두세요</h2><p>해석은 채널의 영상을 바탕으로 했습니다. 영상에 없는 구절은 새로 해석하고 「새로 보충한 해석」이라고 표시했습니다.</p><p>담아 둔 시와 퀴즈 기록은 지금 쓰는 기기에만 남습니다. 시를 읽을 때는 인터넷 연결이 필요합니다.</p>
