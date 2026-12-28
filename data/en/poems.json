@@ -1,0 +1,667 @@
+{
+ "jeongyasa": {
+  "title": "Quiet Night Thought",
+  "sound": "Jìng yè sī",
+  "form": "Four lines of five characters",
+  "when": "Around age 26, at an inn in Yangzhou (traditional account)",
+  "lines": [
+   [
+    "chuáng qián míng yuè guāng",
+    "Before my bed, the bright moonlight"
+   ],
+   [
+    "yí shì dì shàng shuāng",
+    "I took it for frost upon the ground"
+   ],
+   [
+    "jǔ tóu wàng míng yuè",
+    "I raise my head and gaze at the bright moon"
+   ],
+   [
+    "dī tóu sī gù xiāng",
+    "I lower my head and think of home"
+   ]
+  ],
+  "chars": [
+   [
+    "to suspect, to mistake",
+    "The moment moonlight is taken for frost"
+   ],
+   [
+    "frost",
+    "White and cold, like the night air far from home"
+   ],
+   [
+    "low; to lower",
+    "He bows his head"
+   ],
+   [
+    "village, home",
+    "故鄕 together means one’s hometown"
+   ]
+  ],
+  "note": [
+   "Li Bai mistakes moonlight for frost. The white he sees and the cold he feels on his skin become one thing. That is how chilly and lonely the night was, so far from home.",
+   "He looks up at the moon, which must be shining on his hometown too. Then he looks down again. He can see the moon, but he cannot go home. One small movement, head up and head down, holds a thousand miles of longing."
+  ],
+  "back": "Tradition places this poem in a shabby inn in Yangzhou, where Li Bai lay ill after spending all his travel money.",
+  "variant": "The Complete Tang Poems (Quan Tangshi) gives slightly different wording in lines 1 and 3 (牀前看月光, 擧頭望山月). This app follows the version most people know by heart.",
+  "tags": [
+   "moon",
+   "home",
+   "longing",
+   "loneliness",
+   "night",
+   "frost",
+   "travel",
+   "autumn"
+  ],
+  "related": [
+   "banwol",
+   "chunmang",
+   "gangseol"
+  ],
+  "video": "Li Bai collection, episode 5",
+  "src": "Quan Tangshi, vol. 165, compared with other editions"
+ },
+ "chunmang": {
+  "title": "Spring View",
+  "sound": "Chūn wàng",
+  "form": "Eight lines of five characters",
+  "when": "Spring 757, in the occupied capital Chang’an",
+  "lines": [
+   [
+    "guó pò shān hé zài",
+    "The country is broken, but mountains and rivers remain"
+   ],
+   [
+    "chéng chūn cǎo mù shēn",
+    "Spring comes to the city, and grass and trees grow deep"
+   ],
+   [
+    "gǎn shí huā jiàn lèi",
+    "Moved by the times, even flowers shed tears"
+   ],
+   [
+    "hèn bié niǎo jīng xīn",
+    "Grieved by parting, even birds startle the heart"
+   ],
+   [
+    "fēng huǒ lián sān yuè",
+    "Beacon fires have burned for three months on end"
+   ],
+   [
+    "jiā shū dǐ wàn jīn",
+    "A letter from home is worth ten thousand in gold"
+   ],
+   [
+    "bái tóu sāo gèng duǎn",
+    "My white hair, the more I scratch it, grows thinner"
+   ],
+   [
+    "hún yù bù shèng zān",
+    "Until it can barely hold a hairpin"
+   ]
+  ],
+  "chars": [
+   [
+    "to break",
+    "The country falls apart"
+   ],
+   [
+    "to splash",
+    "Tears are scattered"
+   ],
+   [
+    "beacon fire",
+    "A fire lit to warn of war"
+   ],
+   [
+    "hairpin",
+    "A pin that held an official’s cap to his hair"
+   ]
+  ],
+  "note": [
+   "War has ruined everything, yet the mountains and rivers greet the spring in their usual places. The thick grass and trees only make the wrecked capital feel lonelier.",
+   "Beacon fires that burn for months are a war with no end. A letter worth a fortune is a family he cannot tell is alive or dead. What remains at the end is white hair too thin for a pin."
+  ],
+  "back": "Du Fu wrote this while he was held in Chang’an, which had fallen to the rebels in the An Lushan Rebellion.",
+  "variant": "In the last line, 勝 was traditionally read shēng. Modern dictionaries give shèng.",
+  "tags": [
+   "spring",
+   "war",
+   "family",
+   "letter",
+   "sorrow",
+   "old age",
+   "flowers",
+   "birds",
+   "longing",
+   "home"
+  ],
+  "related": [
+   "jeongyasa",
+   "chunhyo",
+   "hansando"
+  ],
+  "video": "Du Fu collection, episode 1",
+  "src": "Quan Tangshi, vol. 224"
+ },
+ "nokchae": {
+  "title": "Deer Enclosure",
+  "sound": "Lù zhài",
+  "form": "Four lines of five characters",
+  "when": "Years of retreat at Wangchuan",
+  "lines": [
+   [
+    "kōng shān bù jiàn rén",
+    "On the empty mountain, no one is seen"
+   ],
+   [
+    "dàn wén rén yǔ xiǎng",
+    "Yet somewhere, the echo of voices is heard"
+   ],
+   [
+    "fǎn jǐng rù shēn lín",
+    "Returning sunlight enters the deep forest"
+   ],
+   [
+    "fù zhào qīng tái shàng",
+    "And shines once more on the green moss"
+   ]
+  ],
+  "chars": [
+   [
+    "empty",
+    "A mountain with no one in sight"
+   ],
+   [
+    "echo, sound",
+    "A sound whose source is unseen"
+   ],
+   [
+    "sunlight",
+    "返景 is the slanting light of the setting sun"
+   ],
+   [
+    "moss",
+    "Green moss on the forest floor"
+   ]
+  ],
+  "note": [
+   "The mountain is empty, yet there are voices. Nothing reaches the eye, only the ear. This makes a deeper silence than simply saying that it was quiet.",
+   "Late in the day, slanting sunlight cuts through the trees and falls on the moss. Wang Wei does not tell us it is beautiful. He only shows the instant when light touches moss. This is what people mean when they say his poems contain paintings."
+  ],
+  "back": "Wang Wei named twenty places around his Wangchuan estate and wrote a poem for each. Deer Enclosure is one of them.",
+  "variant": "In line 3, 景 is also read yǐng.",
+  "tags": [
+   "mountain",
+   "forest",
+   "quiet",
+   "nature",
+   "evening",
+   "sunlight",
+   "emptiness",
+   "solitude"
+  ],
+  "related": [
+   "gangseol",
+   "chunhyo",
+   "songwoni"
+  ],
+  "video": "Wang Wei series, episode 1",
+  "src": "Quan Tangshi, vol. 128 (Wangchuan Collection)"
+ },
+ "songwoni": {
+  "title": "Seeing Off Yuan the Second to Anxi",
+  "sound": "Sòng Yuán Èr shǐ Ānxī",
+  "form": "Four lines of seven characters",
+  "when": "Date unknown",
+  "lines": [
+   [
+    "wèi chéng zhāo yǔ yì qīng chén",
+    "Morning rain in Weicheng lightly wets the dust"
+   ],
+   [
+    "kè shè qīng qīng liǔ sè xīn",
+    "By the inn, green upon green, the willows look new"
+   ],
+   [
+    "quàn jūn gèng jìn yī bēi jiǔ",
+    "I urge you, friend, to empty one more cup of wine"
+   ],
+   [
+    "xī chū yáng guān wú gù rén",
+    "West of Yang Pass, there will be no old friends"
+   ]
+  ],
+  "chars": [
+   [
+    "to moisten",
+    "Just slightly wet"
+   ],
+   [
+    "willow",
+    "The tree of parting. It sounds like 留, “to stay”"
+   ],
+   [
+    "to urge",
+    "He presses one more cup on his friend"
+   ],
+   [
+    "old, former",
+    "故人 means an old friend"
+   ]
+  ],
+  "note": [
+   "Washed by the rain, the willows are strikingly green. The morning is too lovely for a farewell. The word for willow sounds like the word for “stay,” so people used to break off a willow branch for someone who was leaving.",
+   "They must have had several cups already, but he offers one more. He wants to delay the parting even a little. Beyond Yang Pass there is no friend who knows your past and understands your jokes. This cup is less about wine than about warmth."
+  ],
+  "back": "Anxi was a frontier post of the Tang empire, in what is now Xinjiang. The poem was later set to music as “Three Refrains on Yang Pass” and sung at farewells.",
+  "variant": "Also known as “Song of Weicheng.” Some books give a different second line (依依楊柳春).",
+  "tags": [
+   "parting",
+   "friendship",
+   "wine",
+   "rain",
+   "willow",
+   "spring",
+   "morning",
+   "travel"
+  ],
+  "related": [
+   "songin",
+   "nokchae",
+   "jeongyasa"
+  ],
+  "video": "Themed poems collection, “Friendship”",
+  "src": "Quan Tangshi and other editions"
+ },
+ "chunhyo": {
+  "title": "Spring Dawn",
+  "sound": "Chūn xiǎo",
+  "form": "Four lines of five characters",
+  "when": "Date unknown",
+  "lines": [
+   [
+    "chūn mián bù jué xiǎo",
+    "Asleep in spring, I did not notice the dawn"
+   ],
+   [
+    "chù chù wén tí niǎo",
+    "Here and there and everywhere, I hear birds singing"
+   ],
+   [
+    "yè lái fēng yǔ shēng",
+    "All night came the sound of wind and rain"
+   ],
+   [
+    "huā luò zhī duō shǎo",
+    "I wonder how many blossoms have fallen"
+   ]
+  ],
+  "chars": [
+   [
+    "to sleep",
+    "The sweet sleep of a spring morning"
+   ],
+   [
+    "dawn",
+    "When the day grows light"
+   ],
+   [
+    "to cry, to sing",
+    "Said of birds"
+   ],
+   [
+    "to fall",
+    "Blossoms brought down by the night rain"
+   ]
+  ],
+  "note": [
+   "Spring sleep is so sweet that he misses the sunrise. Before he opens his eyes, he hears the birds. So far, it is a lazy spring morning.",
+   "Then he remembers the wind and rain in the night. How many blossoms are gone? He does not look out of the window. Still lying down, with only the sounds to go by, he realizes that spring is passing."
+  ],
+  "back": "Meng Haoran held almost no office in his life. Li Bai praised him in a poem as a man whose free spirit was known to all the world.",
+  "tags": [
+   "spring",
+   "flowers",
+   "birds",
+   "rain",
+   "morning",
+   "regret",
+   "nature"
+  ],
+  "related": [
+   "chunmang",
+   "nokchae",
+   "songwoni"
+  ],
+  "video": "Hansi Case Files, episode 2",
+  "src": "Quan Tangshi, vol. 160"
+ },
+ "gangseol": {
+  "title": "River Snow",
+  "sound": "Jiāng xuě",
+  "form": "Four lines of five characters",
+  "when": "Years of exile in Yongzhou",
+  "lines": [
+   [
+    "qiān shān niǎo fēi jué",
+    "A thousand mountains, and no bird in flight"
+   ],
+   [
+    "wàn jìng rén zōng miè",
+    "Ten thousand paths, and no trace of a footprint"
+   ],
+   [
+    "gū zhōu suō lì wēng",
+    "In a lone boat, an old man in straw cape and hat"
+   ],
+   [
+    "dú diào hán jiāng xuě",
+    "Fishes alone in the snow of the cold river"
+   ]
+  ],
+  "chars": [
+   [
+    "to cut off",
+    "To stop suddenly, like a thread that snaps"
+   ],
+   [
+    "to vanish",
+    "To go out, like a flame"
+   ],
+   [
+    "alone",
+    "A single one, set against a thousand and ten thousand"
+   ],
+   [
+    "to fish",
+    "With a rod and line"
+   ]
+  ],
+  "note": [
+   "A thousand mountains and ten thousand paths. The poet spreads out the whole world, then erases every bird and every footprint. In all that white, one small dot is left: a boat and an old man.",
+   "When it snows, people go home. The old man does not move. We cannot tell whether he is fishing for fish or for snow. We see the back of a man who has been cast aside and will not bend."
+  ],
+  "back": "Liu Zongyuan was a young official who tried to reform the government. He failed and was banished to Yongzhou, far in the south. Many later painters turned this poem into pictures.",
+  "variant": "蓑 is also written 簑.",
+  "tags": [
+   "winter",
+   "snow",
+   "loneliness",
+   "quiet",
+   "exile",
+   "river",
+   "birds",
+   "pride",
+   "solitude"
+  ],
+  "related": [
+   "nokchae",
+   "jeongyasa",
+   "isipsu"
+  ],
+  "video": "Themed poems collection, “Solitude”",
+  "src": "Three Hundred Tang Poems and other editions"
+ },
+ "hansando": {
+  "title": "Night on Hansan Island",
+  "sound": "Hansando yaeum",
+  "form": "Four lines of five characters",
+  "when": "An autumn night at the Hansan Island naval base",
+  "lines": [
+   [
+    "shuǐ guó qiū guāng mù",
+    "Over the land of waters, autumn light fades"
+   ],
+   [
+    "jīng hán yàn zhèn gāo",
+    "Startled by cold, the ranks of geese fly high"
+   ],
+   [
+    "yōu xīn zhǎn zhuǎn yè",
+    "A night of tossing and turning, my heart full of care"
+   ],
+   [
+    "cán yuè zhào gōng dāo",
+    "The waning moon shines on my bow and sword"
+   ]
+  ],
+  "chars": [
+   [
+    "battle formation",
+    "He sees the line of flying geese as troops in ranks"
+   ],
+   [
+    "worry",
+    "The reason he cannot sleep"
+   ],
+   [
+    "to turn over",
+    "輾轉 means to toss and turn in bed"
+   ],
+   [
+    "remaining",
+    "The moon left in the sky before dawn"
+   ]
+  ],
+  "note": [
+   "On an autumn night, wild geese cross the sky in a line. It is a common sight, but the poet calls it 陣, a battle formation. Even when he looks at the sky, he seems to think of his troops.",
+   "No person appears in the last line. After a night without sleep, only the moon, the bow and the sword are left. That makes the room feel all the heavier."
+  ],
+  "back": "Yi Sun-sin was the Korean admiral who held the sea during the Japanese invasions of the 1590s. This poem is in the first volume of his collected works. Later writers answered it with poems that used the same rhymes, 高 and 刀.",
+  "variant": "Some copies write 鴈 as 雁.",
+  "tags": [
+   "autumn",
+   "moon",
+   "night",
+   "geese",
+   "war",
+   "sea",
+   "worry",
+   "sleeplessness",
+   "soldier"
+  ],
+  "related": [
+   "jeongyasa",
+   "chunmang",
+   "banwol"
+  ],
+  "video": "Yi Sun-sin series, episode 3",
+  "src": "Complete Works of Yi Sun-sin (Yi Chungmugong jeonseo), vol. 1"
+ },
+ "songin": {
+  "title": "Seeing Someone Off",
+  "sound": "Song-in",
+  "form": "Four lines of seven characters",
+  "when": "Goryeo dynasty, by the Taedong River",
+  "lines": [
+   [
+    "yǔ xiē cháng dī cǎo sè duō",
+    "Rain clears from the long bank, and the grass is deep green"
+   ],
+   [
+    "sòng jūn nán pǔ dòng bēi gē",
+    "I see you off at Nampo with a song of sorrow"
+   ],
+   [
+    "dà tóng jiāng shuǐ hé shí jìn",
+    "When will the waters of the Taedong River run dry?"
+   ],
+   [
+    "bié lèi nián nián tiān lǜ bō",
+    "Tears of parting, year after year, add to its green waves"
+   ]
+  ],
+  "chars": [
+   [
+    "to stop",
+    "The rain ends"
+   ],
+   [
+    "shore, inlet",
+    "Nampo (“south shore”) was a ferry landing, a place of farewells"
+   ],
+   [
+    "to run out",
+    "The river runs dry"
+   ],
+   [
+    "to add",
+    "Tears are added to the river"
+   ]
+  ],
+  "note": [
+   "The rain has stopped, and the grass on the riverbank is a rich green. The world is fresh, and I am saying goodbye to you. The lovelier the scene, the more the parting hurts.",
+   "In the third line he suddenly asks when the river will run dry. The answer is in the last line. It never will, because people part here every year and their tears keep flowing into it. One person’s tears become everyone’s farewell."
+  ],
+  "back": "Koreans have long counted this among their finest poems of parting. One story says that when envoys from China were coming to Pyongyang, all the poems hung in the riverside pavilion were taken down except this one.",
+  "variant": "An early collection, the Pahanjip, has slightly different wording (送君千里, 添作波).",
+  "tags": [
+   "parting",
+   "tears",
+   "river",
+   "rain",
+   "spring",
+   "sorrow"
+  ],
+  "related": [
+   "songwoni",
+   "banwol",
+   "chunmang"
+  ],
+  "video": "Themed poems collection, “Parting”",
+  "src": "Dongmunseon, vol. 19"
+ },
+ "banwol": {
+  "title": "The Half Moon",
+  "sound": "Yeong banwol",
+  "form": "Four lines of five characters",
+  "when": "Date uncertain",
+  "lines": [
+   [
+    "shuí duàn kūn lún yù",
+    "Who cut the jade of the Kunlun Mountains"
+   ],
+   [
+    "cái chéng zhī nǚ shū",
+    "And shaped it into the Weaver Girl’s comb?"
+   ],
+   [
+    "qiān niú yī qù hòu",
+    "After the Herdsman went away"
+   ],
+   [
+    "chóu zhì bì kōng xū",
+    "In sorrow she flung it into the blue void"
+   ]
+  ],
+  "chars": [
+   [
+    "to cut",
+    "To cut a piece of jade"
+   ],
+   [
+    "comb",
+    "A curved comb, shaped like a half moon"
+   ],
+   [
+    "to lead, to pull",
+    "牽牛, the Herdsman, is “one who leads an ox”"
+   ],
+   [
+    "to throw",
+    "She throws it into the sky"
+   ]
+  ],
+  "note": [
+   "The half moon in the sky, says the poet, is a comb. It is the jade comb of the Weaver Girl. When the Herdsman left, there was no one to look pretty for, so she threw it into the empty sky.",
+   "All this story comes from one half moon. And since the comb still hangs in the sky, her sorrow is not over yet."
+  ],
+  "back": "In an old East Asian legend, the Weaver Girl and the Herdsman are two stars in love, kept apart by the Milky Way and allowed to meet one night a year. Kunlun is a mythical mountain famous for its jade. Some say that this was an older poem Hwang Jini liked to recite, so its authorship is debated.",
+  "variant": "Some books write 崑山玉 in line 1 and 離別後 in line 3.",
+  "tags": [
+   "moon",
+   "love",
+   "parting",
+   "sorrow",
+   "autumn",
+   "night",
+   "stars",
+   "longing"
+  ],
+  "related": [
+   "jeongyasa",
+   "songin",
+   "hansando"
+  ],
+  "video": "Korean poets collection, “Hwang Jini”",
+  "src": "Text as quoted in the Encyclopedia of Korean Culture"
+ },
+ "isipsu": {
+  "title": "Under the Twenty Tree",
+  "sound": "Isip suha",
+  "form": "Four lines of seven characters",
+  "when": "Said to be from his wandering years",
+  "lines": [
+   [
+    "èr shí shù xià sān shí kè",
+    "Under a twenty tree, a thirty traveler"
+   ],
+   [
+    "sì shí jiā zhōng wǔ shí shí",
+    "In a forty house, is given fifty rice"
+   ],
+   [
+    "rén jiān qī shí qǐ yǒu shì",
+    "In this world, how can there be a seventy thing?"
+   ],
+   [
+    "bù rú guī jiā sān shí shí",
+    "Better to go home and eat thirty rice"
+   ]
+  ],
+  "chars": [
+   [
+    "tree",
+    "The “twenty tree” is a real tree, a relative of the elm"
+   ],
+   [
+    "guest, traveler",
+    "A wanderer with no home"
+   ],
+   [
+    "to eat; food",
+    "A bowl of rice begged at a door"
+   ],
+   [
+    "how could",
+    "How could such a thing be?"
+   ]
+  ],
+  "note": [
+   "The numbers make no sense until you say them in Korean. Thirty (seoreun) sounds like “sorrowful” (seoreoun). Forty (maheun) hints at “damned” (manghal). Fifty (swin) also means “spoiled.” Seventy (ilheun) sounds like “such” (ireon). The last thirty (seoreun) also means “half-cooked.”",
+   "So the poem really says: “Under an elm, a sorrowful traveler is given spoiled rice in a damned house. How can such a thing happen in this world? Better to go home and eat half-cooked rice.” Polite numbers hide both a curse and a hurt."
+  ],
+  "back": "The joke works through Korean sounds, not through the meaning of the Chinese characters. A reader in China, however learned, could not have solved it.",
+  "variant": "Many books write line 3 as 人間豈有七十事. The meaning is the same.",
+  "tags": [
+   "humor",
+   "poverty",
+   "travel",
+   "food",
+   "anger",
+   "wordplay",
+   "home"
+  ],
+  "related": [
+   "gangseol",
+   "jeongyasa",
+   "songin"
+  ],
+  "video": "Kim Satgat collection, episode 3",
+  "src": "Collected Poems of Kim Satgat, common edition (attributed)"
+ }
+}

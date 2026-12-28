@@ -103,3 +103,18 @@ footer{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-cont
 .why{border-top:3px solid var(--indigo);padding-top:18px;max-width:760px;scroll-margin-bottom:20px}
 /* 저작권 */
 footer .copy{flex:1 0 100%;max-width:none;padding-top:14px;border-top:1px solid #ffffff40}footer .copy a{display:inline-block;padding:10px 4px;color:#fff;font-weight:700;text-underline-offset:4px}
+/* 언어 선택 */
+#langs{display:flex;justify-content:flex-end;gap:4px;padding:0 max(8px,calc(4vw - 8px));background:var(--indigo);color:#fff;border-bottom:1px solid #ffffff40}
+#langs a,#langs b{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;font-size:16px;line-height:1.2}#langs a{color:#fff;text-underline-offset:4px}#langs b{font-weight:700}
+#cover .clang{left:auto;right:12px;bottom:auto;top:10px;transform:none;padding:8px 16px;border-radius:22px;background:#ffffffe6;text-decoration:none}
+html:lang(en) h1 .hj{display:block;margin:.1em 0 0}
+/* 외국어판 */
+html:lang(en) body{font-family:"Noto Sans",system-ui,sans-serif;word-break:normal}
+html:lang(en) :is(h1,h2,h3,.tr,.brand){font-family:"Noto Serif","Noto Serif KR",Georgia,serif}
+.world .cs{flex-wrap:wrap;gap:6px min(.35rem,1.2vw)}.half{display:flex;gap:min(.35rem,1.2vw)}
+.world .c{width:min(3.6rem,16.4vw)}.world .c small{font-size:min(1rem,4.7vw)}
+.world .long .c{width:min(3.6rem,20vw)}
+.asko .py,.aspy .ko{display:none}
+.readas{align-items:center}
+.tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:16px;max-width:760px}.tones span{color:var(--sub)}.tones b{display:block;font-size:2rem;line-height:1.3;color:var(--ink)}
+.ch.turn{grid-template-columns:minmax(0,1fr)}.ch.turn dt{font-size:1rem;color:var(--seal)}

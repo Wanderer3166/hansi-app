@@ -1,0 +1,292 @@
+{
+ "libai": {
+  "name": "Li Bai",
+  "era": "Tang dynasty",
+  "nick": "The Poet Immortal",
+  "one": "The dreamer who made friends with wine and the moon",
+  "bio": "He and Du Fu are regarded as the two peaks of Tang poetry. He never achieved his dream of helping to govern the empire, but he turned that disappointment into moonlight, wine and imagination.",
+  "periods": [
+   [
+    "Youth",
+    "Growing up in Shu",
+    "He learns letters and swordsmanship, and leaves home at about 25."
+   ],
+   [
+    "Wandering years",
+    "A traveler with no money left",
+    "He spends everything on friends and wine and falls ill at an inn. Later he marries in Anlu."
+   ],
+   [
+    "742–744",
+    "A poet beside the emperor",
+    "Emperor Xuanzong calls him to the palace in Chang’an. He clashes with powerful men and leaves."
+   ],
+   [
+    "744–762",
+    "Wandering and rebellion",
+    "He meets Du Fu. Caught up in the An Lushan Rebellion, he is sent into exile and then pardoned."
+   ],
+   [
+    "762",
+    "A last song in Dangtu",
+    "Sick, he leaves his poems with his kinsman Li Yangbing and dies at 62 by the traditional count."
+   ],
+   [
+    "Undated poems",
+    "Songs of mountains and friends",
+    "Poems whose dates are debated."
+   ]
+  ],
+  "alt": "Li Po Li Bo Yi Baek"
+ },
+ "dufu": {
+  "name": "Du Fu",
+  "era": "Tang dynasty",
+  "nick": "The Poet Sage",
+  "one": "The poet who recorded the pain of his age",
+  "bio": "He wrote down what he lived through in wartime, and his work came to be called “history in verse.” Even when the wind tore the roof off his own house, he thought first of all the poor people under heaven.",
+  "periods": [
+   [
+    "Youth",
+    "Son of a distinguished family",
+    "He travels, looks up at Mount Tai and dreams of great things."
+   ],
+   [
+    "746–755",
+    "Ten years in Chang’an",
+    "He seeks a post and meets poverty and cold treatment."
+   ],
+   [
+    "755–759",
+    "The An Lushan Rebellion",
+    "He is separated from his family and held in the occupied capital."
+   ],
+   [
+    "760–765",
+    "The thatched cottage in Chengdu",
+    "Peace at last. He writes about small joys."
+   ],
+   [
+    "765–770",
+    "Last years on the river",
+    "Ill, he drifts from place to place by boat until his death."
+   ]
+  ],
+  "alt": "Tu Fu Du Bo"
+ },
+ "wangwei": {
+  "name": "Wang Wei",
+  "era": "Tang dynasty",
+  "nick": "The Poet Buddha",
+  "one": "The poet who painted silence",
+  "bio": "He excelled at poetry, painting and music. Su Dongpo said that there were paintings in his poems and poems in his paintings. A Buddhist all his life, he wrote poems of emptiness.",
+  "periods": [
+   [
+    "Boyhood",
+    "A boy goes to Chang’an",
+    "He leaves home at about 15 and becomes known for his talent."
+   ],
+   [
+    "After age 20",
+    "Drifting in the south",
+    "He passes the examinations young, but is soon sent to the provinces and spends long years without advancement."
+   ],
+   [
+    "737",
+    "Envoy to the frontier",
+    "Pushed out of the court, he sets off for the desert."
+   ],
+   [
+    "Middle age",
+    "Half official, half hermit",
+    "He keeps his post and also a home in the hills."
+   ],
+   [
+    "Wangchuan years",
+    "Twenty views of a mountain estate",
+    "With his friend Pei Di, he turns the scenery of his estate into poems."
+   ],
+   [
+    "755–761",
+    "Rebellion and last years",
+    "Captured by the rebels, he narrowly escapes punishment afterward and lives his last years quietly."
+   ],
+   [
+    "Undated poems",
+    "Questions left unasked",
+    "Poems whose dates are unknown."
+   ]
+  ],
+  "alt": "Wang Yu"
+ },
+ "meng": {
+  "name": "Meng Haoran",
+  "era": "Tang dynasty",
+  "nick": "Meng of Xiangyang",
+  "one": "The poet of spring who lived without office",
+  "bio": "He lived in retreat near Mount Lumen in Xiangyang. At about 40 he came to Chang’an and won fame for his poems, but failed the examinations. Wang Wei was a close friend, and Li Bai wrote a poem about how much he loved him.",
+  "periods": [
+   [
+    "Before 40",
+    "A recluse of Mount Lumen",
+    "He reads and writes at home in Xiangyang."
+   ],
+   [
+    "Around 40",
+    "A late candidate in Chang’an",
+    "Two lines of his verse astonish the poets of the capital, but he does not pass the examinations."
+   ],
+   [
+    "740",
+    "A last feast with a friend",
+    "It is said that he celebrated too happily with the visiting poet Wang Changling, that an illness came back, and that he died at 52 by the traditional count."
+   ]
+  ],
+  "alt": "Meng Hao-jan"
+ },
+ "yujongwon": {
+  "name": "Liu Zongyuan",
+  "era": "Tang dynasty",
+  "nick": "Liu of Hedong",
+  "one": "The exile who fished alone in the snow",
+  "bio": "He passed the highest examination at 21 and became a leader of a reform movement. When it failed, he was banished to Yongzhou in the south, where he spent ten years and wrote outstanding prose and poems.",
+  "periods": [
+   [
+    "Before 805",
+    "A young reformer",
+    "As an official in Chang’an, he tries to change an old system."
+   ],
+   [
+    "805–815",
+    "Exile in Yongzhou",
+    "He loses his mother there and keeps writing in poor health."
+   ],
+   [
+    "815–819",
+    "Governor of Liuzhou",
+    "He governs a district even farther south and dies at 47 by the traditional count."
+   ]
+  ],
+  "alt": "Yu Jongwon"
+ },
+ "yi": {
+  "name": "Yi Sun-sin",
+  "era": "Joseon dynasty",
+  "nick": "Chungmu, “Loyal and Valiant”",
+  "one": "The admiral who left poems beside his sword",
+  "bio": "He commanded Korea’s navy against the Japanese invasions of 1592–1598. He kept a diary even in wartime and left a few poems. Five of them are in his complete works, published by order of King Jeongjo.",
+  "periods": [
+   [
+    "1591–1592",
+    "Naval commander in Jeolla",
+    "He takes up his command a year before the war and prepares to defend the sea."
+   ],
+   [
+    "1593–1597",
+    "The base on Hansan Island",
+    "As commander of the navies of three provinces, he writes diaries and poems on the island."
+   ],
+   [
+    "1597–1598",
+    "Myeongnyang and Noryang",
+    "He is jailed, serves without rank, then returns to command. He is killed in the battle of Noryang."
+   ],
+   [
+    "Undated poems",
+    "A night of wind and rain",
+    "Poems whose dates are unknown."
+   ]
+  ],
+  "alt": "Admiral Yi Sunsin Lee Sun-shin"
+ },
+ "jeongjisang": {
+  "name": "Jeong Ji-sang",
+  "era": "Goryeo dynasty",
+  "nick": "Namho, “South Lake”",
+  "one": "The poet who added tears to the Taedong River",
+  "bio": "He came from the Western Capital, today’s Pyongyang, and was one of the finest poets of Goryeo. When the monk Myocheong rebelled, he was put to death in the capital by Kim Bu-sik.",
+  "periods": [
+   [
+    "Youth",
+    "A gifted boy of the Western Capital",
+    "He grows up by the Taedong River, becomes known for his poems and passes the examinations."
+   ],
+   [
+    "At court",
+    "An official who speaks up",
+    "He writes for the king and gives him frank advice."
+   ],
+   [
+    "1135",
+    "Myocheong’s rebellion",
+    "As a man of the Western Capital, he is accused of being involved and loses his life."
+   ],
+   [
+    "Undated poems",
+    "Farewell on the Taedong",
+    "Some say that he wrote it when he was young, but this is not certain."
+   ]
+  ],
+  "alt": "Chong Chi-sang"
+ },
+ "hwang": {
+  "name": "Hwang Jini",
+  "era": "Joseon dynasty",
+  "nick": "Myeongwol, “Bright Moon”",
+  "one": "The poet of Songdo who lived on her own terms",
+  "bio": "She was born in Gaeseong (then also called Songdo) and lived in the 16th century. She was a gisaeng, an entertainer of low legal status, yet she excelled at the zither, at singing and at poetry in both Chinese and Korean. Most of her life is known only through later stories.",
+  "periods": [
+   [
+    "As the story goes",
+    "Why she became a gisaeng",
+    "A young neighbor died of love for her, and his funeral bier stopped in front of her house."
+   ],
+   [
+    "As the story goes",
+    "A month with So Se-yang",
+    "When he was about to leave, she recited a poem for him."
+   ],
+   [
+    "As the story goes",
+    "The three wonders of Songdo",
+    "She named the scholar Seo Gyeong-deok, Bagyeon Falls and herself."
+   ],
+   [
+    "Undated poems",
+    "A comb hung in the sky",
+    "Poems whose dates are unknown."
+   ]
+  ],
+  "alt": "Hwang Jin-i Hwang Chini"
+ },
+ "satgat": {
+  "name": "Kim Satgat",
+  "era": "Joseon dynasty",
+  "nick": "Real name Kim Byeong-yeon; satgat means “bamboo hat”",
+  "one": "The poet who roamed the world under a bamboo hat",
+  "bio": "His family was ruined because his grandfather had surrendered to rebels. He left home in his early twenties and wandered Korea all his life, leaving poems that mix laughter and tears.",
+  "periods": [
+   [
+    "Childhood",
+    "A ruined family",
+    "After his grandfather is executed, he grows up in hiding."
+   ],
+   [
+    "Around 20",
+    "He puts on the hat",
+    "A story says that in an examination he wrote an essay condemning a traitor, not knowing it was his own grandfather."
+   ],
+   [
+    "Wandering years",
+    "A poet on the road",
+    "It is said that he went from house to house, begged for rice and paid in poems."
+   ],
+   [
+    "1863",
+    "The road ends",
+    "He dies in Dongbok, in Hwasun, Jeolla Province."
+   ]
+  ],
+  "alt": "Kim Sakkat Kim Byeongyeon"
+ }
+}

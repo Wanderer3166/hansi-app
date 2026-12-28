@@ -272,6 +272,7 @@ function route() {
   view.innerHTML = tidy(html || home()) + `<footer><p><b>이철성의 한시여행</b><br>시인 ${poets.length}명, 시 ${poems.length}편</p>${h === 'home' ? '' : subscribe('on')}<p class="copy">© 2026 이철성. All rights reserved.<br>허락 없이 복제하거나 고쳐서 배포할 수 없습니다. <br><a href="#about">앱 소개와 사용법</a> <a href="#rights">저작권 안내</a></p></footer>`;
   const cur = rest.length ? tab[k] : html ? h : 'home';
   document.querySelectorAll('#nav a').forEach(a => a.hash === '#' + cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.querySelectorAll('#langs a').forEach(a => { a.hash = html ? h : 'home'; }); // 보던 시를 그 언어로 이어 본다
   if (!first) { scrollTo(0, 0); view.focus({preventScroll: true}); } first = false;
   visit(html ? h : 'home', k, rest.join('-'));
 }

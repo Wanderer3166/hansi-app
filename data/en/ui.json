@@ -1,0 +1,343 @@
+{
+ "lang": "en",
+ "brand": "Hansi Journey",
+ "sizeS": "Smaller text",
+ "sizeL": "Larger text",
+ "menu": "Menu",
+ "loading": "Opening the poems.",
+ "fail": "The poems could not be loaded. Check your internet connection and open the page again.",
+ "nav": [
+  [
+   "home",
+   "Today"
+  ],
+  [
+   "basics",
+   "Basics"
+  ],
+  [
+   "poets",
+   "Poets"
+  ],
+  [
+   "themes",
+   "Themes"
+  ],
+  [
+   "find",
+   "Search"
+  ],
+  [
+   "mine",
+   "Saved"
+  ]
+ ],
+ "seasons": {
+  "봄": "spring",
+  "여름": "summer",
+  "가을": "autumn",
+  "겨울": "winter"
+ },
+ "lands": {
+  "중국": "Poets of China",
+  "한국": "Poets of Korea"
+ },
+ "today": "Poem of the day",
+ "read": "Read the poem",
+ "newHere": "New to hansi?",
+ "sceneOf": "Scene from “{0}”",
+ "what": "What is hansi?",
+ "whatText": "Hansi (漢詩) are poems written in classical Chinese characters. Poets in China and Korea wrote them for well over a thousand years. You can enjoy them here in English, with the sound of every character.",
+ "aboutBtn": "About this app",
+ "moodQ": "How do you feel today?",
+ "moods": [
+  "loneliness",
+  "longing",
+  "parting",
+  "quiet",
+  "sorrow",
+  "love",
+  "humor",
+  "worry"
+ ],
+ "more": "More poems",
+ "videoH": "Watch the stories",
+ "videoText": "Each poem is told as a story on the YouTube channel “Yi Cheolseong’s Hansi Journey.” The videos are in Korean, and many have English subtitles.",
+ "channel": "Visit the channel",
+ "subscribe": "Subscribe on YouTube",
+ "sound": "Sound",
+ "korean": "Korean",
+ "pinyin": "Pinyin",
+ "meaning": "Meaning",
+ "rhyme": "Rhymes",
+ "save": "Save",
+ "saved": "Saved ✓",
+ "view": "Display options",
+ "readAs": "Read as",
+ "hint": "Turn off the sound or the meaning, then tap a line to reveal it. It helps if you want to learn the poem by heart.",
+ "hintKo": "This is a Korean poem, so it opens with the Korean reading. Tap “Pinyin” for the Mandarin reading.",
+ "hintRh": "The rhyming characters are in red. They rhymed in the poet’s day, but some no longer match in modern speech.",
+ "reading": "Reading the poem",
+ "background": "Background",
+ "watch": "Watch the video",
+ "subsYes": "In Korean, with English subtitles",
+ "subsNo": "In Korean",
+ "key": "Key characters",
+ "keywords": "Follow a feeling",
+ "related": "Related poems",
+ "text": "Text",
+ "trans": "English translation: made for this app from the Korean interpretation of Yi Cheolseong’s Hansi Journey.",
+ "poetsH": "Poets",
+ "lifeH": "Life and poems",
+ "poemsBy": "Poems by {0}",
+ "themesH": "Themes",
+ "otherThemes": "Other themes",
+ "findH": "Search",
+ "findLabel": "Search the poems",
+ "findPh": "moon, Li Bai, home",
+ "findBtn": "Search",
+ "findHelp": "Search by poet, title, character, sound or feeling.",
+ "findNone": "No poem matches “{0}” yet. Try one of the words above.",
+ "findN": [
+  "1 poem",
+  "{0} poems"
+ ],
+ "why": "Found by",
+ "whyTitle": "title",
+ "picks": [
+  "moon",
+  "home",
+  "spring",
+  "winter",
+  "rain",
+  "war",
+  "friendship",
+  "travel"
+ ],
+ "mineH": "Saved poems",
+ "mineNone": "Nothing saved yet. Tap “Save” on a poem and it will appear here.",
+ "mineGo": "Find a poem",
+ "recent": "Recently read",
+ "mineNote": "Saved poems stay on this device only.",
+ "count": "{0} poets, {1} poems",
+ "foot": "© 2026 Yi Cheolseong. All rights reserved.",
+ "footNote": "Please do not copy, alter or redistribute without permission.",
+ "about": "About and copyright",
+ "basicsH": "How to read a hansi",
+ "basicsP": "Six short lessons. All the examples are poems in this app.",
+ "basics": [
+  {
+   "h": "Two ways to say each character",
+   "p": [
+    "Every character is one syllable. For Chinese poems, this app shows pinyin, the modern Mandarin reading. The marks above the vowels are the four tones.",
+    "Korean poets read the same characters with Korean sounds. For Korean poems, the app shows the Korean reading first, spelled syllable by syllable in the Roman alphabet."
+   ],
+   "ex": "tones"
+  },
+  {
+   "h": "Four lines or eight",
+   "p": [
+    "A poem of four lines is a quatrain (絶句). A poem of eight lines is a regulated verse (律詩). Each line usually has five or seven characters. Older forms are freer in length."
+   ],
+   "ex": "shapes"
+  },
+  {
+   "h": "Pause before the last three",
+   "p": [
+    "Read a five-character line as two and three. Read a seven-character line as four and three. The meaning usually divides there too."
+   ],
+   "ex": "cut"
+  },
+  {
+   "h": "Even lines rhyme",
+   "p": [
+    "The last characters of the even lines share a similar sound. Often the first line joins in. In “Quiet Night Thought,” listen to guāng, shuāng and xiāng."
+   ],
+   "ex": "rhyme"
+  },
+  {
+   "h": "Lines come in pairs",
+   "p": [
+    "In the middle of an eight-line poem, two neighboring lines mirror each other word for word. Look at lines 3 and 4 of “Spring View.”"
+   ],
+   "ex": "pair"
+  },
+  {
+   "h": "The third line turns",
+   "p": [
+    "A quatrain opens, continues, turns and closes. In “Quiet Night Thought,” the eye is on the ground until the third line, when it rises to the sky."
+   ],
+   "ex": "turn"
+  }
+ ],
+ "tones": [
+  [
+   "mā",
+   "High and level"
+  ],
+  [
+   "má",
+   "Rising, like a question"
+  ],
+  [
+   "mǎ",
+   "Low, dipping"
+  ],
+  [
+   "mà",
+   "Falling, like a command"
+  ]
+ ],
+ "shapes": [
+  "4 × 5 = 20 characters",
+  "4 × 7 = 28 characters",
+  "8 × 5 = 40 characters",
+  "8 × 7 = 56 characters"
+ ],
+ "pair": [
+  [
+   "moved by the times",
+   "flowers",
+   "shed tears"
+  ],
+  [
+   "grieved by parting",
+   "birds",
+   "startle the heart"
+  ]
+ ],
+ "turn": [
+  "Opening",
+  "Continuing",
+  "Turning",
+  "Closing"
+ ],
+ "basicsGo": "Read “Quiet Night Thought”",
+ "aboutH": "About this app",
+ "aboutS": [
+  [
+   "What it is",
+   "Hansi Journey lets you read classical poems of China and Korea in the original characters, with their sound and an English translation. You do not need to know any Chinese characters. It is free, and there is nothing to sign up for."
+  ],
+  [
+   "The English edition",
+   "This is an early edition with {1} poems. The Korean edition has 100, and more poems will be added here."
+  ],
+  [
+   "Reading a poem",
+   "Use the buttons above a poem to turn the sound and the meaning on or off. “Rhymes” colors the rhyming characters red. For Korean poems you can switch between the Korean and Mandarin readings. The two buttons at the top right make the text smaller or larger."
+  ],
+  [
+   "About the sounds",
+   "Pinyin follows standard modern Mandarin, with each character in its dictionary tone. It is not how the poets themselves spoke. Korean readings are written one syllable at a time in Revised Romanization."
+  ],
+  [
+   "Copyright",
+   "© 2026 Yi Cheolseong. All rights reserved. The translations, commentary, design, pictures and code may not be copied, altered, redistributed or used commercially without permission. The original poems are old works that anyone may read and use. You are welcome to share the address of this app."
+  ]
+ ],
+ "syn": {
+  "loneliness": [
+   "lonely",
+   "alone",
+   "solitary",
+   "solitude"
+  ],
+  "longing": [
+   "miss",
+   "missing",
+   "yearning",
+   "homesick",
+   "nostalgia"
+  ],
+  "home": [
+   "hometown",
+   "homesick",
+   "family"
+  ],
+  "parting": [
+   "farewell",
+   "goodbye",
+   "separation",
+   "leaving"
+  ],
+  "friendship": [
+   "friend",
+   "friends"
+  ],
+  "sorrow": [
+   "sad",
+   "sadness",
+   "grief",
+   "tears",
+   "melancholy"
+  ],
+  "quiet": [
+   "silence",
+   "calm",
+   "peace",
+   "peaceful",
+   "still"
+  ],
+  "war": [
+   "battle",
+   "sword",
+   "soldier"
+  ],
+  "wine": [
+   "drink",
+   "drinking",
+   "alcohol"
+  ],
+  "love": [
+   "lover",
+   "romance"
+  ],
+  "humor": [
+   "funny",
+   "joke",
+   "laugh",
+   "laughter"
+  ],
+  "worry": [
+   "anxiety",
+   "care",
+   "anxious"
+  ],
+  "travel": [
+   "traveler",
+   "journey",
+   "wanderer",
+   "wandering"
+  ],
+  "autumn": [
+   "fall"
+  ],
+  "flowers": [
+   "flower",
+   "blossom",
+   "blossoms"
+  ],
+  "birds": [
+   "bird"
+  ],
+  "sleeplessness": [
+   "insomnia",
+   "sleep"
+  ],
+  "sea": [
+   "ocean"
+  ],
+  "poverty": [
+   "poor"
+  ],
+  "old age": [
+   "old",
+   "aging",
+   "age"
+  ],
+  "anger": [
+   "angry"
+  ]
+ }
+}
