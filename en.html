@@ -31,8 +31,11 @@
   try { if (!['', '#', '#home'].includes(location.hash) || localStorage.getItem('hansi-cover-en') === day) return; } catch { return; }
   const c = document.createElement('section');
   c.id = 'cover'; c.tabIndex = -1; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-label', 'Hansi Journey cover');
-  c.innerHTML = '<picture><source media="(min-aspect-ratio:1/1)" srcset="cover-wide.svg"><img src="cover-tall.svg" alt=""></picture><div class="ct"><p class="cname">Hansi Journey</p><div><p>One old poem, one step of the heart</p><span class="cseal" aria-hidden="true">漢詩</span></div></div><button>Start reading</button><a class="noapp" href="#install">How to install on your phone</a><a class="clang" href="index.html" lang="ko">한국어</a>';
+  c.innerHTML = '<picture><source media="(min-aspect-ratio:1/1)" srcset="cover-wide.svg"><img src="cover-tall.svg" alt=""></picture><div class="ct"><p class="cname">Hansi Journey</p><div><p><span>One old poem,</span> <span>one step of the heart</span></p><span class="cseal" aria-hidden="true">漢詩</span></div></div><button>Start reading</button><a class="noapp" href="#install">How to install on your phone</a><a class="clang" href="index.html" lang="ko">한국어</a>';
   document.body.append(c); root.classList.add('covered');
+  const m = document.createElement('span'), x = document.createElement('canvas').getContext('2d'); // 휴대폰의 「글자 크게」 설정이 몇 배인지 재서 --z에 둔다
+  m.textContent = '0'.repeat(20); m.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:100px monospace'; x.font = '100px monospace'; c.append(m);
+  root.style.setProperty('--z', Math.min(2.5, Math.max(1, window.testZoom || m.getBoundingClientRect().width / x.measureText(m.textContent).width)).toFixed(3)); m.remove();
   const b = c.querySelector('button'), rest = () => ['langs', 'top', 'nav', 'view'].map(i => document.getElementById(i)).filter(Boolean);
   const close = () => {
     try { localStorage.setItem('hansi-cover-en', day); } catch {}
