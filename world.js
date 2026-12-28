@@ -154,8 +154,20 @@ view.addEventListener('click', e => {
 view.addEventListener('submit', e => { e.preventDefault(); setQuery($('q').value); $('q').blur(); });
 view.addEventListener('input', e => { if (e.target.id === 'q') setQuery(e.target.value); });
 let size = store.get('size', 1);
-const setSize = n => { size = Math.max(0, Math.min(3, n)); document.documentElement.dataset.size = size; store.set('size', size); $('sizeDown').disabled = size === 0; $('sizeUp').disabled = size === 3; };
+const setSize = n => { size = Math.max(0, Math.min(3, n)); document.documentElement.dataset.size = size; store.set('size', size); $('sizeDown').disabled = size === 0; $('sizeUp').disabled = size === 3; if ($('nav').children.length) requestAnimationFrame(fit); };
 $('sizeDown').onclick = () => setSize(size - 1); $('sizeUp').onclick = () => setSize(size + 1); setSize(size);
+
+/* 휴대폰의 「글자 크게」 설정: 글자가 몇 배로 커졌는지 재서 --z에 두고, 메뉴가 한 줄에 안 들어가면 두 줄로 나눈다 */
+function fit() {
+  const s = document.createElement('span'); s.textContent = '0'.repeat(20); s.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:100px monospace'; document.body.append(s);
+  const c = document.createElement('canvas').getContext('2d'); c.font = '100px monospace';
+  const z = window.testZoom || s.getBoundingClientRect().width / c.measureText(s.textContent).width; s.remove();
+  document.documentElement.style.setProperty('--z', Math.min(2.5, Math.max(1, z)).toFixed(3));
+  const nav = $('nav'); nav.classList.remove('rows');
+  const tight = [...nav.children].some(a => { const r = document.createRange(); r.selectNodeContents(a); return r.getBoundingClientRect().width + 8 > a.clientWidth; });
+  nav.classList.toggle('rows', tight);
+}
+fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
 
 const load = u => fetch(u).then(r => { if (!r.ok) throw Error(u); return r.json(); });
 Promise.all([load('data/poems.json'), load('data/poets.json'), load('data/themes.json'), ...['poems', 'poets', 'themes', 'ui'].map(n => load(`data/${LANG}/${n}.json`))]).then(([bp, ba, bt, ep, ea, et, ui]) => {

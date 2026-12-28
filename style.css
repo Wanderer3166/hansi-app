@@ -112,9 +112,11 @@ html:lang(en) h1 .hj{display:block;margin:.1em 0 0}
 html:lang(en) body{font-family:"Noto Sans",system-ui,sans-serif;word-break:normal}
 html:lang(en) :is(h1,h2,h3,.tr,.brand){font-family:"Noto Serif","Noto Serif KR",Georgia,serif}
 .world .cs{flex-wrap:wrap;gap:6px min(.35rem,1.2vw)}.half{display:flex;gap:min(.35rem,1.2vw)}
-.world .c{width:min(3.6rem,16.4vw)}.world .c small{font-size:min(1rem,4.7vw)}
+.world .c{width:min(3.6rem,16.4vw)}.world .c small{font-size:min(1rem,calc(4.7vw/var(--z,1)))}.world .c .han{font-size:min(2rem,calc(9.6vw/var(--z,1)))}
 .world .long .c{width:min(3.6rem,20vw)}
 .asko .py,.aspy .ko{display:none}
 .readas{align-items:center}
 .tones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:16px;max-width:760px}.tones span{color:var(--sub)}.tones b{display:block;font-size:2rem;line-height:1.3;color:var(--ink)}
 .ch.turn{grid-template-columns:minmax(0,1fr)}.ch.turn dt{font-size:1rem;color:var(--seal)}
+#nav.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#nav.rows a{max-width:none;padding:8px 0 5px;min-height:44px}
+html:lang(en) .brand{font-size:min(1.25rem,calc(6.4vw/var(--z,1)))}
